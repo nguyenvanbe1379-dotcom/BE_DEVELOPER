@@ -110,7 +110,6 @@ def envelope(opening, noise):
     chars[border] = IDX["/"]
     lum[border] = 0.8
     return chars, lum[..., None] * PAPER, mask
-
 def heart_mask(scale):
     r, c = np.mgrid[0:ROWS, 0:COLS]
     x = (c - EC) / (11.0 * scale)
