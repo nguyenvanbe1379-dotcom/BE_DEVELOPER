@@ -1,0 +1,3380 @@
+<!doctype html>
+<!-- made by slovami.uz · instagram.com/slovami.uz -->
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, viewport-fit=cover">
+<title>heart to flower · slovami.uz</title>
+<style>
+body { margin: 0; height: 100dvh; background: #000; display: grid; place-items: center; overflow: hidden }
+canvas { width: min(100vw, 56.25dvh); height: auto; display: block }
+</style>
+<body>
+<script type="module">
+// ===== CHANGE THIS =====
+const NAME = ""; // her name, it will appear among the words
+const LINE_1 = "i learned to say it";
+const LINE_2 = "in 90+ languages";
+const LINE_3 = "just to tell you";
+// ===== everything below can stay as it is =====
+window.LETTER = [];
+var LOVE = [
+  "Я тебя люблю",
+  "I love you",
+  "Seni sevaman",
+  "Мен сени сүйөм",
+  "Мен сені жақсы көремін",
+  "Seni seviyorum",
+  "Səni sevirəm",
+  "Men seni söýärin",
+  "Мин сине яратам",
+  "Дӯстат медорам",
+  "Je t’aime",
+  "Te quiero",
+  "Te amo",
+  "Ti amo",
+  "Eu te amo",
+  "T’estimo",
+  "Te iubesc",
+  "Ich liebe dich",
+  "Ik hou van jou",
+  "Ek is lief vir jou",
+  "Jag älskar dig",
+  "Jeg elsker deg",
+  "Jeg elsker dig",
+  "Ég elska þig",
+  "Minä rakastan sinua",
+  "Ma armastan sind",
+  "Es tevi mīlu",
+  "Aš tave myliu",
+  "Kocham cię",
+  "Miluji tě",
+  "Milujem ťa",
+  "Szeretlek",
+  "Volim te",
+  "Волим те",
+  "Ljubim te",
+  "Обичам те",
+  "Те сакам",
+  "Я кохаю тебе",
+  "Я цябе кахаю",
+  "Σ’ αγαπώ",
+  "Të dua",
+  "Maite zaitut",
+  "Quérote",
+  "Dwi’n dy garu di",
+  "Tá grá agam duit",
+  "Tha gaol agam ort",
+  "Da garout a ran",
+  "Inħobbok",
+  "Ech hunn dech gär",
+  "Mi amas vin",
+  "Te amo ",
+  "მიყვარხარ",
+  "Ես սիրում եմ քեզ",
+  "أحبكِ",
+  "دوستت دارم",
+  "میں تم سے پیار کرتا ہوں",
+  "אני אוהב אותך",
+  "मैं तुमसे प्यार करता हूँ",
+  "म तिमीलाई माया गर्छु",
+  "আমি তোমাকে ভালোবাসি",
+  "ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ",
+  "હું તને પ્રેમ કરું છું",
+  "நான் உன்னை காதலிக்கிறேன்",
+  "నేను నిన్ను ప్రేమిస్తున్నాను",
+  "ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ",
+  "ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു",
+  "මම ඔයාට ආදරෙයි",
+  "ผมรักคุณ",
+  "ຂ້ອຍຮັກເຈົ້າ",
+  "ខ្ញុំស្រលាញ់អ្នក",
+  "我爱你",
+  "我愛你",
+  "愛してる",
+  "사랑해",
+  "Би чамд хайртай",
+  "Anh yêu em",
+  "Aku cinta kamu",
+  "Saya cintakan awak",
+  "Mahal kita",
+  "Aku tresna kowe",
+  "Gihigugma ko ikaw",
+  "Nakupenda",
+  "Ndiyakuthanda",
+  "Ngiyakuthanda",
+  "Ndinokuda",
+  "Ndagukunda",
+  "Nkwagala",
+  "Ndimakukonda",
+  "Nalingi yo",
+  "Mo nifẹ rẹ",
+  "Ina son ki",
+  "A hụrụ m gị n’anya",
+  "Waan ku jeclahay",
+  "Tiako ianao",
+  "Aloha wau iā ‘oe",
+  "Ou te alofa ia te oe",
+  "Mwen renmen ou",
+  "Ez ji te hez dikim",
+]
+  .map((t) => t.trim())
+  .filter((t, i, a) => a.indexOf(t) == i)
+  .map((t, i) => (NAME && i % 4 == 3 ? NAME : t));
+var NYW = [
+  "С Новым годом",
+  "счастья",
+  "пусть всё сбудется",
+  "здоровья",
+  "любви",
+  "с праздником",
+  "мечтай",
+  "новых побед",
+  "обнимаю",
+  "тепла в доме",
+  "Yangi yil bilan",
+  "смеха и радости",
+];
+var cv = document.createElement("canvas");
+var gl = cv.getContext("webgl2", {
+  antialias: true,
+  alpha: false,
+  preserveDrawingBuffer: true,
+  powerPreference: "high-performance",
+});
+var seed = 11;
+var R = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+var rr = (a, b) => a + (b - a) * R();
+var add = (a, b, s = 1) => [
+  a[0] + b[0] * s,
+  a[1] + b[1] * s,
+  a[2] + b[2] * s,
+];
+var mix = (a, b, t) => a + (b - a) * t;
+var mv = (a, b, t) => a.map((x, i) => x + (b[i] - x) * t);
+var cross = (a, b) => [
+  a[1] * b[2] - a[2] * b[1],
+  a[2] * b[0] - a[0] * b[2],
+  a[0] * b[1] - a[1] * b[0],
+];
+var norm = (a) => {
+  const l = Math.hypot(...a) || 1;
+  return a.map((x) => x / l);
+};
+var grad = (s, t) => {
+  t = Math.min(0.9999, Math.max(0, t)) * (s.length - 1);
+  const i = t | 0;
+  return mv(s[i], s[i + 1], t - i);
+};
+var DN = 1;
+var W = 14e3;
+var AW = 4096;
+var RH = 128;
+var CW = 1024;
+var ph = [];
+var SETS = {};
+var few = [];
+var pick = (max = 99) => {
+  for (let k = 0; k < 9; k++) {
+    const f = ph[(R() * ph.length) | 0];
+    if (f.as < max) return f;
+  }
+  const q = few.filter((f) => f.as < max);
+  return q.length
+    ? q[(R() * q.length) | 0]
+    : [...few, ...ph].reduce((a, b) => (a.as < b.as ? a : b));
+};
+var strand = (out2, c, side, h, col, M, o = {}) => {
+  const n = o.n || 36,
+    P = [];
+  let L = [0];
+  for (let i = 0; i <= n; i++) {
+    P.push(c(i / n));
+    if (i) L.push(L[i - 1] + Math.hypot(...add(P[i], P[i - 1], -1)));
+  }
+  const tot = L[n];
+  let s = tot * (o.off ?? R() * 0.06);
+  const at = (d) => {
+    let i = 1;
+    while (i < n && L[i] < d) i++;
+    const f = (d - L[i - 1]) / (L[i] - L[i - 1] || 1);
+    return [(i - 1 + f) / n, mv(P[i - 1], P[i], f)];
+  };
+  while (s < tot) {
+    let f = pick(o.max || 99),
+      w = h * f.as;
+    if (s + w > tot) {
+      f = pick(6);
+      w = h * f.as;
+      if (s + w > tot * 1.02) {
+        break;
+      }
+    }
+    const [u, p] = at(s + w / 2),
+      a = at(Math.max(0, s + w * 0.1))[1],
+      b = at(Math.min(tot, s + w * 0.9))[1],
+      T = norm(add(b, a, -1)),
+      N = norm(cross(T, side(u)));
+    out2.push({
+      p: M ? M.p(p) : p,
+      T: M ? M.v(T) : T,
+      N: M ? M.v(N) : N,
+      c: col(u),
+      h: h * (M ? M.s : 1),
+      f,
+    });
+    s += w + h * 0.35;
+  }
+};
+var surf = (out2, S, axis, rows, h, col, M, o = {}) => {
+  const e = 0.015;
+  if (DN != 1 && rows.length > 1) {
+    h *= DN;
+    const m = Math.max(2, Math.round((rows.length - 1) / DN) + 1),
+      r0 = rows;
+    rows = rng(0, r0.length - 1, m).map((t) => {
+      const i = Math.min(r0.length - 2, t | 0);
+      return mix(r0[i], r0[i + 1], t - i);
+    });
+  }
+  for (const r of rows) {
+    const c = axis == "u" ? (u) => S(u, r) : (v) => S(r, v * 2 - 1);
+    strand(
+      out2,
+      c,
+      (x) =>
+        axis == "u"
+          ? norm(
+              add(
+                S(x, Math.min(1, r + e)),
+                S(x, Math.max(-1, r - e)),
+                -1,
+              ),
+            )
+          : norm(
+              add(
+                S(Math.min(1, r + e), x * 2 - 1),
+                S(Math.max(0, r - e), x * 2 - 1),
+                -1,
+              ),
+            ).map((z) => -z),
+      h,
+      (x) => (axis == "u" ? col(x, r) : col(r, x * 2 - 1)),
+      M,
+      o,
+    );
+  }
+};
+var place = (ax, s = 1, o = [0, 0, 0], spin = 0) => {
+  const y = norm(ax),
+    x = norm(cross(y, Math.abs(y[2]) > 0.95 ? [0, 1, 0] : [0, 0, 1])),
+    z = cross(x, y),
+    c = Math.cos(spin),
+    n = Math.sin(spin);
+  const v = (p) => {
+    const a = p[0] * c - p[2] * n,
+      b = p[0] * n + p[2] * c;
+    return [0, 1, 2].map((i) => x[i] * a + y[i] * p[1] + z[i] * b);
+  };
+  return { s, v, p: (p) => add(o, v(p), s) };
+};
+var arc = (phi, r0, y0, L, a, k, u) => {
+  const g = a + k * u,
+    r = r0 + (L * (Math.cos(a) - Math.cos(g))) / k,
+    y = y0 + (L * (Math.sin(g) - Math.sin(a))) / k;
+  return [r, y, g];
+};
+var rng = (a, b, n) =>
+  [...Array(n)].map(
+    (_, i) => a + (b - a) * (n > 1 ? i / (n - 1) : 0),
+  );
+var SG = [0.6, 0.68, 0.56];
+var FL = {
+  rose(
+    M,
+    b = 1,
+    pal = [
+      [0.1, 0, 0.02],
+      [0.42, 0, 0.08],
+      [0.95, 0.07, 0.2],
+      [1, 0.7, 0.72],
+    ],
+    q = 1,
+  ) {
+    const o = [],
+      N = 26;
+    for (let i = 0; i < N; i++) {
+      const l = i / (N - 1),
+        phi = i * 2.4 + 0.3,
+        sp = mix(1.7, 0.6, Math.pow(l, 0.6)),
+        Rt =
+          mix(0.08, 1.16, Math.pow(l, 1.05)) *
+          mix(0.36 + 0.1 * (1 - l), 1, b),
+        Rb = 0.04 + 0.12 * l,
+        H = mix(0.86, 0.5, Math.pow(l, 1.5)),
+        HH2 = mix(1 - 0.1 * l, H, b),
+        cu = l * 1.15 * b;
+      const S = (u, v) => {
+        const e =
+            u * (1 - (0.1 + 0.16 * l) * v * v * v * v - 0.05 * v * v),
+          r =
+            (Rb + (Rt - Rb) * Math.pow(e, mix(0.55, 0.85, l))) *
+            (1 + v * 0.1 * (1 - l * 0.7)),
+          y =
+            HH2 * Math.sin(Math.min(1, e * 1.22) * 1.5708) -
+            cu * Math.pow(Math.max(0, e - 0.8), 2) * 4.2 -
+            0.22 * l,
+          t = phi + v * sp;
+        return [r * Math.cos(t), y, r * Math.sin(t)];
+      };
+      const n = Math.max(3, Math.round(mix(4, 12, l) * q));
+      surf(
+        o,
+        S,
+        "v",
+        rng(mix(0.62, 0.34, l), 1, n),
+        mix(0.034, 0.046, l),
+        (u, v) =>
+          grad(
+            pal,
+            Math.pow(u, 3.4) *
+              (1 - 0.1 * v * v) *
+              (u > 0.985 ? 1 : 0.86) +
+              0.06,
+          ),
+        M,
+        { n: 28 },
+      );
+    }
+    return o;
+  },
+  tulip(
+    M,
+    b = 1,
+    pal = [
+      [0.75, 0.5, 0.12],
+      [0.95, 0.3, 0.14],
+      [1, 0.42, 0.3],
+      [1, 0.86, 0.7],
+    ],
+  ) {
+    const o = [];
+    for (let i = 0; i < 6; i++) {
+      const inn = i % 2,
+        phi = i * 1.0472 + 0.4,
+        sc = inn ? 0.86 : 1;
+      const S = (u, v) => {
+        const w =
+            0.74 *
+            Math.pow(
+              Math.sin(Math.PI * Math.min(1, u * 0.9 + 0.085)),
+              0.62,
+            ),
+          r =
+            sc *
+            (0.1 +
+              0.66 *
+                Math.pow(Math.sin(Math.PI * (0.06 + 0.6 * u)), 0.9) +
+              0.1 * u * u * b) *
+            (1 - 0.1 * v * v),
+          t = phi + v * w;
+        return [
+          r * Math.cos(t),
+          1.75 * u * (1 - 0.07 * v * v) - 0.35,
+          r * Math.sin(t),
+        ];
+      };
+      surf(
+        o,
+        S,
+        "u",
+        rng(-1, 1, inn ? 11 : 13),
+        0.052,
+        (u, v) =>
+          grad(
+            pal,
+            u * 0.72 +
+              (Math.abs(v) > 0.9 ? 0.3 : 0) +
+              (inn ? -0.12 : 0),
+          ),
+        M,
+      );
+    }
+    return o;
+  },
+  lily(M, b = 1) {
+    const o = [];
+    for (let i = 0; i < 6; i++) {
+      const phi = i * 1.0472,
+        inn = i % 2;
+      const S = (u, v) => {
+        const [r, y] = arc(
+            phi,
+            0.05,
+            inn ? 0.03 : 0,
+            1.62,
+            0.22,
+            1.75,
+            u,
+          ),
+          w =
+            (inn ? 0.34 : 0.27) *
+            Math.pow(
+              Math.sin(
+                Math.PI *
+                  Math.min(1, Math.pow(u, 0.75) * 0.95 + 0.04),
+              ),
+              0.85,
+            ),
+          c = [r * Math.cos(phi), y, r * Math.sin(phi)];
+        return add(
+          add(c, [-Math.sin(phi), 0, Math.cos(phi)], v * w),
+          [0, 1, 0],
+          Math.abs(v) * w * 0.35,
+        );
+      };
+      surf(
+        o,
+        S,
+        "u",
+        rng(-1, 1, 11),
+        0.052,
+        (u, v) => {
+          const m = Math.exp(-v * v * 9) * (1 - u * 0.7);
+          return mv(
+            [1, 0.93, 0.95],
+            [0.9, 0.16, 0.42],
+            Math.min(
+              1,
+              m * 0.95 + (0.25 - u) * 0.8 * (u < 0.25 ? 1 : 0),
+            ),
+          );
+        },
+        M,
+      );
+    }
+    for (let i = 0; i < 6; i++) {
+      const phi = i * 1.0472 + 0.5,
+        c = (u) => {
+          const [r, y] = arc(phi, 0.02, 0, 1.05, 0.12, 0.55, u);
+          return [r * Math.cos(phi), y, r * Math.sin(phi)];
+        };
+      for (let k = 0; k < 2; k++)
+        strand(
+          o,
+          c,
+          (u) => [-Math.sin(phi), 0.3 * k, Math.cos(phi)],
+          0.036,
+          (u) => (u > 0.8 ? [1, 0.5, 0.12] : [0.8, 0.78, 0.55]),
+          M,
+        );
+      const e = c(1);
+      for (let k = 0; k < 5; k++)
+        strand(
+          o,
+          (u) =>
+            add(e, [
+              (u - 0.5) * 0.26 * -Math.sin(phi),
+              (k - 2) * 0.02,
+              (u - 0.5) * 0.26 * Math.cos(phi),
+            ]),
+          () => [0, 1, 0.2],
+          0.036,
+          () => [1, 0.52, 0.14],
+          M,
+          { off: 0, max: 7 },
+        );
+    }
+    return o;
+  },
+  mum(
+    M,
+    b = 1,
+    NP2 = 210,
+    pal = [
+      [0.45, 0.02, 0.22],
+      [0.92, 0.26, 0.54],
+      [1, 0.6, 0.76],
+      [1, 0.92, 0.95],
+    ],
+    hs = 1,
+  ) {
+    const o = [];
+    for (let i = 0; i < NP2; i++) {
+      const l = Math.pow((i + 0.5) / NP2, 0.62),
+        phi = i * 2.399963,
+        j = rr(-1, 1),
+        a = mix(0.1 + 0.75 * l, 0.14 + 1.82 * l + j * 0.16, b),
+        k = mix(-0.5 - 1.1 * l, -0.75 - 0.55 * l + j * 0.35, b),
+        L =
+          mix(0.36, 1.24, Math.pow(l, 0.8)) *
+          mix(0.62, 1, b) *
+          (1 + j * 0.09);
+      const S = (u, v) => {
+        const [r, y, g] = arc(
+            phi,
+            0.03 + 0.13 * l,
+            -0.12 * l,
+            L,
+            a,
+            k,
+            u,
+          ),
+          w =
+            mix(0.07, 0.165, l) *
+            (0.34 + 0.66 * Math.min(1, u / 0.62)) *
+            Math.sqrt(Math.max(0.02, 1 - Math.pow(u, 4.5))),
+          n = v * v * w * 0.6;
+        return [
+          (r - Math.cos(g) * n) * Math.cos(phi) -
+            Math.sin(phi) * v * w,
+          y + Math.sin(g) * n,
+          (r - Math.cos(g) * n) * Math.sin(phi) +
+            Math.cos(phi) * v * w,
+        ];
+      };
+      surf(
+        o,
+        S,
+        "u",
+        rng(-0.95, 0.95, l > 0.5 ? 5 : l > 0.25 ? 4 : 3),
+        (0.034 + 0.016 * l) * hs,
+        (u, v) =>
+          grad(
+            pal,
+            u * 1 - 0.1 + l * 0.12 + (Math.abs(v) > 0.9 ? 0.1 : 0),
+          ),
+        M,
+        { n: 16 },
+      );
+    }
+    return o;
+  },
+  sun(M, b = 1) {
+    const o = [];
+    for (let ring = 0; ring < 2; ring++)
+      for (let i = 0; i < 21; i++) {
+        const phi = ((i + ring * 0.5) * 6.2832) / 21,
+          j = rr(-1, 1);
+        const S = (u, v) => {
+          const [r, y] = arc(
+              phi,
+              0.44,
+              ring * -0.05,
+              0.98 + j * 0.06,
+              1.35 + ring * 0.12 + j * 0.08,
+              -0.3 + j * 0.2,
+              u,
+            ),
+            w =
+              0.155 *
+              Math.pow(
+                Math.sin(Math.PI * Math.min(1, u * 0.9 + 0.09)),
+                0.7,
+              );
+          return [
+            r * Math.cos(phi) - Math.sin(phi) * v * w,
+            y + v * v * 0.05,
+            r * Math.sin(phi) + Math.cos(phi) * v * w,
+          ];
+        };
+        surf(
+          o,
+          S,
+          "u",
+          rng(-1, 1, 6),
+          0.047,
+          (u, v) =>
+            grad(
+              [
+                [0.62, 0.2, 0.02],
+                [0.88, 0.42, 0.04],
+                [0.96, 0.58, 0.12],
+                [1, 0.7, 0.34],
+              ],
+              u * 0.8 + (Math.abs(v) > 0.9 ? 0.2 : 0) - ring * 0.15,
+            ),
+          M,
+          { n: 18 },
+        );
+      }
+    for (let r = 0.05; r < 0.52; r += 0.036)
+      strand(
+        o,
+        (t) => [
+          r * Math.cos(t * 6.2832 + r * 9),
+          0.1 - 0.28 * r * r + 0.03,
+          r * Math.sin(t * 6.2832 + r * 9),
+        ],
+        (t) => [
+          -Math.cos(t * 6.2832 + r * 9),
+          0,
+          -Math.sin(t * 6.2832 + r * 9),
+        ],
+        0.036,
+        () =>
+          grad(
+            [
+              [0.3, 0.11, 0.03],
+              [0.42, 0.18, 0.05],
+              [0.85, 0.46, 0.1],
+            ],
+            Math.pow(r / 0.5, 3),
+          ),
+        M,
+        { off: 0, n: 48, max: r < 0.15 ? 4 : 9 },
+      );
+    return o;
+  },
+};
+var dome = (o, M, R0, y0, h0, pal, step = 0.036) => {
+  for (let r = 0.04; r < R0; r += step)
+    strand(
+      o,
+      (t) => [
+        r * Math.cos(t * 6.2832 + r * 9),
+        y0 + h0 * (1 - (r * r) / R0 / R0),
+        r * Math.sin(t * 6.2832 + r * 9),
+      ],
+      (t) => [
+        -Math.cos(t * 6.2832 + r * 9),
+        0,
+        -Math.sin(t * 6.2832 + r * 9),
+      ],
+      0.036,
+      () => grad(pal, Math.pow(r / R0, 1.6)),
+      M,
+      { off: 0, n: 40, max: r < 0.14 ? 4 : 8 },
+    );
+};
+var petal = (
+  o,
+  M,
+  phi,
+  r0,
+  y0,
+  L,
+  a,
+  k,
+  w,
+  f,
+  col,
+  rows,
+  h,
+  fr = 0,
+  cup = 0.35,
+  n = 16,
+) => {
+  const S = (u, v) => {
+    const [r, y, g] = arc(phi, r0, y0, L, a, k, u),
+      W2 = w * f(u),
+      q = v * v * W2 * cup,
+      z = fr * Math.sin(v * 7 + phi * 5) * u * u * u;
+    return [
+      (r - Math.cos(g) * (q + z)) * Math.cos(phi) -
+        Math.sin(phi) * v * W2,
+      y + Math.sin(g) * (q + z),
+      (r - Math.cos(g) * (q + z)) * Math.sin(phi) +
+        Math.cos(phi) * v * W2,
+    ];
+  };
+  surf(o, S, "u", rng(-0.96, 0.96, rows), h, col, M, { n });
+};
+var rim = (o, S, h, col, M, k = 0.97, u0 = 0.06) =>
+  strand(
+    o,
+    (t) =>
+      t < 0.5
+        ? S(
+            u0 + (1 - u0) * Math.sin(t * Math.PI),
+            -k * Math.min(1, (1 - t * 2) * 5),
+          )
+        : S(
+            u0 + (1 - u0) * Math.sin(t * Math.PI),
+            k * Math.min(1, (t * 2 - 1) * 5),
+          ),
+    (t) => {
+      const a = t < 0.5 ? -1 : 1;
+      return norm(
+        add(
+          S(Math.min(0.98, Math.sin(t * Math.PI)), a * 0.6),
+          S(Math.min(0.98, Math.sin(t * Math.PI)), a),
+          -1,
+        ),
+      );
+    },
+    h * DN,
+    col,
+    M,
+    { off: 0, n: 44, max: 9 },
+  );
+var oval = (u) =>
+  Math.pow(Math.sin(Math.PI * Math.min(1, u * 0.9 + 0.09)), 0.7);
+var wide = (u) =>
+  Math.pow(Math.sin(Math.PI * Math.min(1, u * 0.8 + 0.1)), 0.62);
+var point2 = (u) =>
+  Math.pow(
+    Math.sin(Math.PI * Math.min(1, Math.pow(u, 0.8) * 0.96 + 0.035)),
+    0.9,
+  );
+Object.assign(FL, {
+  daisy(M, b = 1) {
+    const o = [];
+    for (let ring = 0; ring < 2; ring++)
+      for (let i = 0; i < 17; i++) {
+        const j = rr(-1, 1);
+        petal(
+          o,
+          M,
+          ((i + ring * 0.5) * 6.2832) / 17,
+          0.3,
+          ring * -0.04,
+          1.02 + j * 0.05,
+          1.3 + ring * 0.14 + j * 0.07,
+          -0.12 + j * 0.2,
+          0.15,
+          oval,
+          (u, v) =>
+            grad(
+              [
+                [0.62, 0.5, 0.42],
+                [0.93, 0.88, 0.9],
+                [1, 1, 1],
+              ],
+              0.15 + u * 0.9 - ring * 0.18,
+            ),
+          6,
+          0.046,
+          0,
+          0.25,
+        );
+      }
+    dome(o, M, 0.36, -0.02, 0.2, [
+      [1, 0.86, 0.3],
+      [1, 0.68, 0.12],
+      [0.8, 0.42, 0.05],
+    ]);
+    return o;
+  },
+  peony(
+    M,
+    b = 1,
+    pal = [
+      [0.42, 0.03, 0.16],
+      [0.88, 0.24, 0.46],
+      [1, 0.58, 0.72],
+      [1, 0.92, 0.95],
+    ],
+  ) {
+    const o = [],
+      N = 46;
+    for (let i = 0; i < N; i++) {
+      const l = i / (N - 1),
+        j = rr(-1, 1),
+        phi = i * 2.399963,
+        sp = mix(0.75, 0.5, l),
+        L = mix(0.62, 1.38, Math.pow(l, 0.85)) * (1 + j * 0.02),
+        a = mix(0.05, 1.3, Math.pow(l, 1.25)) + j * 0.05,
+        k = mix(-0.35, -1.15, l),
+        r0 = 0.03 + 0.13 * l,
+        y0 = -0.22 * l;
+      const S = (u, v) => {
+        const e =
+            u *
+            (1 -
+              0.13 * v * v * v * v -
+              0.05 * Math.abs(Math.sin(v * 4.2 + i))),
+          [r, y, g] = arc(phi, r0, y0, L, a, k, e),
+          z = 0.05 * Math.sin(v * 8 + i * 2) * e * e * e,
+          t = phi + v * sp * (0.55 + 0.45 * e);
+        return [
+          (r + z) * Math.cos(t),
+          y + z * 0.6 - 0.1 * v * v * l,
+          (r + z) * Math.sin(t),
+        ];
+      };
+      surf(
+        o,
+        S,
+        "v",
+        rng(mix(0.45, 0.28, l), 1, Math.round(mix(5, 11, l))),
+        mix(0.032, 0.04, l),
+        (u, v) =>
+          grad(
+            pal,
+            Math.pow(u, 2.2) *
+              (0.78 + 0.12 * l) *
+              (u > 0.985 ? 1.18 : 0.95) +
+              0.1,
+          ),
+        M,
+        { n: 24, max: 8 },
+      );
+    }
+    return o;
+  },
+  lotus(M, b = 1) {
+    const o = [];
+    for (const [n, L, a, k, w, y] of [
+      [7, 1.02, 0.1, -0.1, 0.3, 0.02],
+      [9, 1.22, 0.42, -0.18, 0.32, 0],
+      [11, 1.36, 0.86, -0.3, 0.32, -0.04],
+      [11, 1.3, 1.28, -0.34, 0.28, -0.08],
+    ])
+      for (let i = 0; i < n; i++) {
+        const j = rr(-1, 1);
+        petal(
+          o,
+          M,
+          ((i + a) * 6.2832) / n,
+          0.12,
+          y,
+          L * (1 + j * 0.04),
+          a + j * 0.04,
+          k,
+          w,
+          point2,
+          (u, v) =>
+            grad(
+              [
+                [1, 0.9, 0.86],
+                [1, 0.8, 0.86],
+                [1, 0.52, 0.7],
+                [0.96, 0.26, 0.52],
+              ],
+              u * u * 0.95 + (Math.abs(v) > 0.85 ? 0.08 : 0),
+            ),
+          9,
+          0.046,
+          0,
+          0.55,
+        );
+      }
+    dome(o, M, 0.24, 0.2, 0.06, [
+      [1, 0.86, 0.36],
+      [0.92, 0.74, 0.22],
+    ]);
+    for (let i = 0; i < 26; i++) {
+      const a = i * 2.4,
+        c = (u) => [
+          (0.2 + 0.16 * u) * Math.cos(a),
+          0.05 + 0.4 * u,
+          (0.2 + 0.16 * u) * Math.sin(a),
+        ];
+      strand(
+        o,
+        c,
+        () => [-Math.sin(a), 0, Math.cos(a)],
+        0.034,
+        () => [1, 0.76, 0.26],
+        M,
+        { off: 0, max: 7 },
+      );
+    }
+    return o;
+  },
+  poppy(M, b = 1) {
+    const o = [];
+    for (let i = 0; i < 6; i++) {
+      const inn = i % 2;
+      petal(
+        o,
+        M,
+        i * 1.0472,
+        0.06,
+        inn ? 0.04 : -0.03,
+        inn ? 1.12 : 1.28,
+        inn ? 0.72 : 1.02,
+        -0.55,
+        inn ? 0.66 : 0.78,
+        wide,
+        (u, v) => {
+          const m = Math.max(0, 1 - u / 0.24);
+          return mv(
+            grad(
+              [
+                [0.62, 0.03, 0.03],
+                [0.95, 0.13, 0.08],
+                [1, 0.34, 0.2],
+                [1, 0.62, 0.46],
+              ],
+              u * 0.85 + 0.08 * Math.cos(v * 9 + i),
+            ),
+            [0.1, 0.02, 0.06],
+            m,
+          );
+        },
+        inn ? 13 : 15,
+        0.05,
+        0.03,
+        0.5,
+        20,
+      );
+    }
+    for (let i = 0; i < 6; i++) {
+      const inn = i % 2,
+        phi = i * 1.0472,
+        S = (u, v) => {
+          const [r, y, g] = arc(
+              phi,
+              0.06,
+              inn ? 0.04 : -0.03,
+              inn ? 1.12 : 1.28,
+              inn ? 0.72 : 1.02,
+              -0.55,
+              u,
+            ),
+            w = (inn ? 0.66 : 0.78) * wide(u),
+            q =
+              v * v * w * 0.5 +
+              0.03 * Math.sin(v * 7 + phi * 5) * u * u * u;
+          return [
+            (r - Math.cos(g) * q) * Math.cos(phi) -
+              Math.sin(phi) * v * w,
+            y + Math.sin(g) * q,
+            (r - Math.cos(g) * q) * Math.sin(phi) +
+              Math.cos(phi) * v * w,
+          ];
+        };
+      surf(
+        o,
+        S,
+        "v",
+        [0.9, 0.95, 1],
+        0.048,
+        () => [1, 0.5, 0.34],
+        M,
+        { n: 26 },
+      );
+    }
+    dome(o, M, 0.17, 0.06, 0.14, [
+      [0.62, 0.74, 0.42],
+      [0.36, 0.46, 0.24],
+    ]);
+    for (let i = 0; i < 46; i++) {
+      const a = i * 2.4,
+        L = 0.2 + (0.12 * (i % 3)) / 2,
+        c = (u) => [
+          (0.13 + L * u) * Math.cos(a),
+          0.05 + 0.24 * u,
+          (0.13 + L * u) * Math.sin(a),
+        ];
+      strand(
+        o,
+        c,
+        () => [-Math.sin(a), 0, Math.cos(a)],
+        0.034,
+        (u) => (u > 0.7 ? [0.98, 0.8, 0.52] : [0.42, 0.22, 0.36]),
+        M,
+        { off: 0, max: 7 },
+      );
+    }
+    return o;
+  },
+  hydra(M, b = 1) {
+    const o = [],
+      N = 96;
+    for (let i = 0; i < N; i++) {
+      const y = 1 - (1.62 * (i + 0.5)) / N,
+        r = Math.sqrt(1 - y * y),
+        a = i * 2.399963,
+        d = [r * Math.cos(a), y * 0.86, r * Math.sin(a)],
+        q = place(
+          d,
+          1,
+          d.map((x) => x * 0.98),
+          i * 1.7,
+        ),
+        t = rr(0, 1),
+        pal = [
+          mv([0.1, 0.1, 0.42], [0.34, 0.08, 0.44], t),
+          mv([0.32, 0.44, 0.98], [0.72, 0.36, 0.94], t),
+          mv([0.76, 0.86, 1], [0.96, 0.8, 1], t),
+        ],
+        MM = { s: M.s, v: (x) => M.v(q.v(x)), p: (x) => M.p(q.p(x)) };
+      for (let k = 0; k < 4; k++)
+        petal(
+          o,
+          MM,
+          k * 1.5708,
+          0.02,
+          0,
+          0.235,
+          1.22,
+          0.2,
+          0.115,
+          wide,
+          (u) => grad(pal, 0.25 + u * 0.8),
+          4,
+          0.042,
+          0,
+          0.1,
+          6,
+        );
+      strand(
+        o,
+        (u) => [(u - 0.5) * 0.09, 0.03, 0],
+        () => [0, 0, 1],
+        0.05,
+        () => [1, 0.95, 0.72],
+        MM,
+        { off: 0, max: 6 },
+      );
+    }
+    return o;
+  },
+});
+var bloom5 = (o, M) => {
+  for (let k = 0; k < 5; k++) {
+    const phi = k * 1.2566,
+      S = (u, v) => {
+        const w =
+            0.5 *
+            Math.pow(
+              Math.sin(Math.PI * Math.min(1, u * 0.74 + 0.1)),
+              0.62,
+            ),
+          r =
+            0.05 +
+            u *
+              (1 -
+                0.2 *
+                  (1 - Math.min(1, Math.abs(v) * 2.2)) *
+                  Math.max(0, u - 0.7) *
+                  3.3);
+        return [
+          r * Math.cos(phi) - Math.sin(phi) * v * w,
+          0.06 + 0.22 * u * u + v * v * 0.1,
+          r * Math.sin(phi) + Math.cos(phi) * v * w,
+        ];
+      };
+    surf(
+      o,
+      S,
+      "u",
+      [-0.8, -0.4, 0, 0.4, 0.8],
+      0.088,
+      (u) =>
+        grad(
+          [
+            [0.95, 0.24, 0.48],
+            [1, 0.52, 0.7],
+            [1, 0.74, 0.84],
+          ],
+          u,
+        ),
+      M,
+      { n: 8, max: 5 },
+    );
+    surf(o, S, "v", [0.93], 0.092, () => [1, 0.82, 0.89], M, {
+      n: 12,
+      max: 5,
+    });
+  }
+  for (let k = 0; k < 6; k++) {
+    const a = k * 1.0472 + 0.4,
+      c = (u) => [
+        (0.03 + 0.3 * u) * Math.cos(a),
+        0.14 + 0.26 * u,
+        (0.03 + 0.3 * u) * Math.sin(a),
+      ];
+    strand(
+      o,
+      c,
+      () => [-Math.sin(a), 0, Math.cos(a)],
+      0.075,
+      (u) => (u > 0.6 ? [1, 0.82, 0.4] : [0.92, 0.26, 0.48]),
+      M,
+      { off: 0, max: 5 },
+    );
+  }
+};
+var BARK = [0.5, 0.3, 0.32];
+var sakura = () => {
+  const o = [],
+    B = [
+      [
+        [-1.25, -2.5, -0.3],
+        [-0.9, -1.2, 0],
+        [-0.5, 0.1, 0.1],
+        [1.15, 1.05, 0],
+      ],
+      [
+        [-0.72, -0.62, 0.05],
+        [-0.95, 0.15, 0.1],
+        [-1, 0.8, 0.1],
+        [-0.72, 1.45, 0],
+      ],
+      [
+        [-0.15, 0.18, 0.08],
+        [0.1, 0.75, 0.2],
+        [0.25, 1.1, 0.1],
+        [0.12, 1.7, 0],
+      ],
+      [
+        [-0.42, -0.12, 0.08],
+        [0.2, -0.3, 0.3],
+        [0.75, -0.25, 0.3],
+        [1.2, 0.1, 0.2],
+      ],
+    ];
+  B.forEach((P, i) =>
+    stem(o, P, i ? 0.03 : 0.06, i ? 3 : 7, 0.042, BARK),
+  );
+  let q = 0;
+  B.forEach((P, b) => {
+    const n = [7, 4, 4, 5][b];
+    for (let i = 0; i < n; i++) {
+      const t = b
+          ? 0.22 + (0.78 * (i + 0.5)) / n
+          : 0.42 + (0.58 * (i + 0.5)) / n,
+        c = bz(P, t),
+        a = q++ * 2.4,
+        s = rr(0.3, 0.38);
+      bloom5(
+        o,
+        place(
+          [Math.cos(a) * 0.55, 0.35 + 0.3 * Math.sin(a), 0.95],
+          s,
+          add(c, [
+            Math.cos(a) * 0.13,
+            Math.sin(a) * 0.13,
+            0.1 + (q % 3) * 0.09,
+          ]),
+          a,
+        ),
+      );
+    }
+  });
+  for (let i = 0; i < 9; i++) {
+    const c = [rr(-1.1, 1.2), rr(-2, -0.7), rr(-0.3, 0.5)],
+      a = rr(0, 6);
+    surf(
+      o,
+      (u, v) => [
+        c[0] + (u - 0.5) * 0.2 * Math.cos(a) - v * 0.05 * Math.sin(a),
+        c[1] + (u - 0.5) * 0.2 * Math.sin(a) + v * 0.05 * Math.cos(a),
+        c[2] + v * v * 0.04,
+      ],
+      "u",
+      rng(-1, 1, 3),
+      0.036,
+      () => [1, 0.76, 0.86],
+      null,
+      { n: 6 },
+    );
+  }
+  return o;
+};
+var orch = (o, M) => {
+  const sep = (u) =>
+      Math.pow(Math.sin(Math.PI * Math.min(1, u * 0.86 + 0.08)), 0.7),
+    C = (u) =>
+      grad(
+        [
+          [0.82, 0.14, 0.5],
+          [1, 0.52, 0.78],
+          [1, 0.84, 0.93],
+          [1, 0.97, 1],
+        ],
+        u * 1.12,
+      ),
+    pt = (phi, L, w, y, f = sep) => {
+      const S = (u, v) => {
+        const W2 = w * f(u),
+          r = 0.05 + L * u;
+        return [
+          r * Math.cos(phi) - Math.sin(phi) * v * W2,
+          y + 0.14 * Math.sin(u * 2.4) - v * v * 0.1 * W2,
+          r * Math.sin(phi) + Math.cos(phi) * v * W2,
+        ];
+      };
+      surf(
+        o,
+        S,
+        "v",
+        rng(0.22, 0.9, 7),
+        0.074,
+        (u) => C(u * 0.94),
+        M,
+        { n: 14, max: 7 },
+      );
+      rim(o, S, 0.074, () => [1, 0.95, 0.98], M);
+    };
+  for (const a of [-1.5708, 0.62, 2.52]) pt(a, 1, 0.36, -0.05);
+  for (const a of [-0.3, 3.44]) pt(a, 1.08, 0.66, 0.04, wide);
+  for (const [phi, L, w] of [
+    [1.5708, 0.5, 0.22],
+    [0.95, 0.34, 0.15],
+    [2.19, 0.34, 0.15],
+  ]) {
+    const S = (u, v) => [
+      (0.03 + L * u) * Math.cos(phi) -
+        Math.sin(phi) * v * w * Math.sin(Math.PI * (0.15 + 0.75 * u)),
+      0.14 + 0.3 * Math.sin(u * 2.6),
+      (0.03 + L * u) * Math.sin(phi) +
+        Math.cos(phi) * v * w * Math.sin(Math.PI * (0.15 + 0.75 * u)),
+    ];
+    surf(
+      o,
+      S,
+      "u",
+      rng(-1, 1, 4),
+      0.066,
+      (u) =>
+        grad(
+          [
+            [1, 0.8, 0.3],
+            [0.96, 0.1, 0.42],
+            [0.72, 0.02, 0.32],
+          ],
+          u,
+        ),
+      M,
+      { n: 8, max: 6 },
+    );
+  }
+};
+var orchid = () => {
+  const o = [],
+    P = [
+      [-0.75, -3.3, -0.2],
+      [-1.15, -0.6, 0],
+      [-0.75, 1.75, 0.1],
+      [1.15, 0.95, 0.15],
+    ];
+  stem(o, P, 0.036, 4, 0.042);
+  [
+    [0.5, 0.6],
+    [0.66, 0.6],
+    [0.8, 0.55],
+    [0.91, 0.47],
+    [1, 0.36],
+  ].forEach(([t, s], i) => {
+    const c = bz(P, t),
+      d = add(c, [
+        [-0.28, 0.42, 0.1, 0.34, 0.3][i],
+        [-0.1, 0.16, -0.42, 0.05, -0.38][i],
+        0.26,
+      ]);
+    strand(
+      o,
+      (u) => mv(c, d, u),
+      () => [0, 0, 1],
+      0.036,
+      () => SG,
+      null,
+      { off: 0 },
+    );
+    orch(o, place([i % 2 ? 0.3 : -0.22, 0.1, 1], s, d, 0));
+  });
+  for (const [x, y, z, L] of [
+    [1, 0.18, 0.3, 1.35],
+    [-1, 0.12, 0.35, 1.2],
+    [0.5, 0.5, 0.6, 1],
+  ])
+    leaf(o, [-0.72, -2.35, 0], [x, y, z], L, 0.042);
+  return o;
+};
+var bz = (P, s) =>
+  [0, 1, 2].map(
+    (i) =>
+      (1 - s) ** 3 * P[0][i] +
+      3 * (1 - s) ** 2 * s * P[1][i] +
+      3 * (1 - s) * s * s * P[2][i] +
+      s ** 3 * P[3][i],
+  );
+var stem = (o, P, r, rows, h, col = SG) => {
+  for (let k = 0; k < rows; k++) {
+    const a0 = (k * 6.2832) / rows;
+    strand(
+      o,
+      (s) => {
+        const c = bz(P, s),
+          t = norm(
+            add(
+              bz(P, Math.min(1, s + 0.01)),
+              bz(P, Math.max(0, s - 0.01)),
+              -1,
+            ),
+          ),
+          a = norm(cross(t, [1, 0, 0.01])),
+          b = cross(t, a),
+          g = a0 + s * 5;
+        return add(add(c, a, r * Math.cos(g)), b, r * Math.sin(g));
+      },
+      (s) => [Math.cos(a0 + s * 5), 0.2, Math.sin(a0 + s * 5)],
+      h,
+      () => {
+        const q = rr(0.75, 1.1);
+        return col.map((x) => x * q);
+      },
+    );
+  }
+};
+var leaf = (o, base, dir, L, h = 0.036) => {
+  const rn = (k) => {
+      const x =
+        Math.sin(
+          base[0] * 37.1 +
+            dir[0] * 91.7 +
+            dir[1] * 53.3 +
+            L * 17.9 +
+            k * 12.9898,
+        ) * 43758.5453;
+      return x - Math.floor(x);
+    },
+    rs = (k) => rn(k) * 2 - 1;
+  const d = norm(dir),
+    sd = norm(cross(d, [0, 1, 0])),
+    up = cross(sd, d),
+    ph2 = rn(1) * 6.28,
+    as = 0.16 * rs(2),
+    bend = 0.2 * rs(3),
+    tw = 0.38 * rs(4) + 0.1,
+    dr = 0.3 + 0.26 * rn(5),
+    fold = 0.3 + 0.25 * rn(6),
+    wd = 0.32 + 0.05 * rn(7);
+  const S = (u, v) => {
+    const a = tw * u,
+      c = Math.cos(a),
+      n = Math.sin(a),
+      A = [0, 1, 2].map((i) => sd[i] * c + up[i] * n),
+      B = [0, 1, 2].map((i) => up[i] * c - sd[i] * n),
+      q = Math.abs(v),
+      pr2 = Math.pow(
+        Math.sin(
+          Math.PI * Math.pow(Math.min(1, u * 0.97 + 0.02), 0.74),
+        ),
+        0.86,
+      ),
+      w =
+        L *
+        wd *
+        pr2 *
+        (1 + (v > 0 ? as : -as)) *
+        (1 +
+          q *
+            q *
+            (0.045 * Math.sin(u * 15 + ph2 + (v > 0 ? 0 : 1.7)) +
+              0.018 * Math.sin(u * 31 + ph2 * 2)));
+    let p = add(base, d, u * L);
+    p = add(p, sd, bend * u * u * L);
+    p = add(p, up, (0.13 * Math.sin(Math.PI * u) - dr * u * u) * L);
+    p = add(p, A, v * w);
+    return add(
+      p,
+      B,
+      q * w * fold +
+        q * q * w * 0.15 * Math.sin(u * 11 + ph2 + (v > 0 ? 0 : 2.2)),
+    );
+  };
+  const sid = (u, v) =>
+      norm(
+        add(
+          S(Math.min(1, u + 0.015), v),
+          S(Math.max(0, u - 0.015), v),
+          -1,
+        ),
+      ),
+    tone = (u, k) => {
+      const t = 0.76 + 0.42 * u,
+        m = 0.1 * Math.sin(u * 9 + ph2);
+      return [
+        SG[0] * k * (t + m * 0.6 + 0.06 * u),
+        SG[1] * k * t,
+        SG[2] * k * (t - m * 0.4),
+      ];
+    };
+  const cr = (u, v) =>
+    norm(
+      add(
+        S(u, Math.min(1, v + 0.05)),
+        S(u, Math.max(-1, v - 0.05)),
+        -1,
+      ),
+    ).map((z) => -z);
+  strand(
+    o,
+    (u) => S(u * 0.98, 0),
+    (u) => cr(u, 0),
+    h * 1.05,
+    (u) => tone(u, 1.34),
+    null,
+    { off: 0, n: 22 },
+  );
+  strand(
+    o,
+    (u) => S(u * 0.9, 0.035),
+    (u) => cr(u, 0.03),
+    h * 0.9,
+    (u) => tone(u, 1.05),
+    null,
+    { off: 0.02, n: 22 },
+  );
+  for (const g of [1, -1]) {
+    strand(
+      o,
+      (u) => S(0.02 + u * 0.97, g),
+      (u) => cr(u, g * 0.95),
+      h * 0.92,
+      (u) => tone(u, 1.22),
+      null,
+      { off: 0, n: 60, max: 4.6 },
+    );
+    const m = 23;
+    for (let i = 0; i < m; i++) {
+      const big = i % 2 == 0,
+        u0 =
+          5e-3 +
+          (0.84 * (i + 0.35 * rs(10 + i + (g > 0 ? 0 : 40)))) / m,
+        rh =
+          (0.27 - 0.13 * u0) *
+          (1 + 0.22 * rs(80 + i + (g > 0 ? 0 : 40))),
+        e = (big ? 0.95 : 0.84) + 0.04 * rs(120 + i);
+      strand(
+        o,
+        (t) =>
+          S(
+            Math.min(
+              0.985,
+              Math.max(0.01, u0 + rh * Math.pow(t, 0.82)),
+            ),
+            g * (0.05 + (e - 0.05) * t),
+          ),
+        (t) =>
+          sid(
+            Math.min(0.98, Math.max(0.02, u0 + rh * t)),
+            g * t * 0.9,
+          ),
+        h * (big ? 0.88 : 0.76),
+        (t) =>
+          tone(
+            Math.min(1, u0 + rh * t),
+            (big ? 1.08 : 0.74) * (0.88 + 0.24 * t),
+          ),
+        null,
+        { off: big ? 0 : 0.1, n: 14, max: big ? 99 : 7 },
+      );
+    }
+  }
+};
+var AX = [0, Math.cos(0.82), Math.sin(0.82)];
+var plant = (kind, ax = AX, b = 1, off = [0, 0, 0], sc = 1) => {
+  const o = FL[kind](place(ax, sc, off), b),
+    P = [
+      add(off, ax, kind == "sun" ? -0.4 : -0.08),
+      add(off, ax, kind == "sun" ? -1.2 : -0.95),
+      [0.12, -1.6, -0.5],
+      [-0.12, -4.2, -0.25],
+    ];
+  stem(o, P, 0.066, 6, 0.044);
+  leaf(o, bz(P, 0.42), [0.95, 0.3, 0.35], 1.25);
+  leaf(o, bz(P, 0.52), [-0.95, 0.22, 0.45], 1.35);
+  leaf(o, bz(P, 0.72), [0.8, 0.25, 0.6], 1);
+  return o;
+};
+var bouquet = (hd0, pals0) => {
+  const o = [],
+    K2 = [0, -1.55, 0],
+    hd = hd0 || [
+      ["rose", 0, 0.3, 0.62, 0.56],
+      ["mum", -0.74, 0.34, 0.36, 0.46],
+      ["tulip", 0.76, 0.42, 0.34, 0.48],
+      ["sun", -0.42, 1, 0.1, 0.46],
+      ["lily", 0.4, 1.02, 0.12, 0.48],
+      ["rose", -1.1, -0.22, 0.22, 0.42],
+      ["mum", 1.12, -0.16, 0.24, 0.42],
+      ["rose", 0.56, -0.36, 0.62, 0.44],
+      ["tulip", -0.52, -0.34, 0.62, 0.42],
+    ];
+  const pals = [
+    [
+      [0.1, 0, 0.02],
+      [0.42, 0, 0.08],
+      [0.95, 0.07, 0.2],
+      [1, 0.7, 0.72],
+    ],
+    [
+      [0.25, 0.1, 0.08],
+      [0.75, 0.38, 0.32],
+      [1, 0.74, 0.64],
+      [1, 0.94, 0.88],
+    ],
+    [
+      [0.18, 0, 0.12],
+      [0.55, 0.08, 0.35],
+      [0.92, 0.38, 0.66],
+      [1, 0.82, 0.92],
+    ],
+  ];
+  if (pals0) pals.splice(0, 3, ...pals0);
+  let ri = 0;
+  for (const [k, x, y, z, s] of hd) {
+    const c = [x, y, z],
+      ax = norm([
+        x * 0.75,
+        k == "tulip" ? 1.2 : 0.55 + y * 0.35,
+        k == "tulip" ? 0.35 : 0.85,
+      ]),
+      M = place(ax, s, c, x * 3);
+    const a =
+      k == "rose"
+        ? FL.rose(M, 1, pals[ri++ % pals.length], 0.75)
+        : k == "mum"
+          ? FL.mum(M, 1, 95, void 0, 1.35)
+          : FL[k](M);
+    o.push(...a);
+    stem(
+      o,
+      [
+        add(c, ax, -0.05 * s),
+        add(c, ax, -0.6),
+        [x * 0.25, -1, z * 0.3],
+        K2,
+      ],
+      0.03,
+      2,
+      0.04,
+    );
+  }
+  for (const [x, y, z, dx, dy] of [
+    [-1, 0.35, -0.1, -1, 0.55],
+    [1.05, 0.45, -0.1, 1, 0.6],
+    [0, 1.3, -0.2, 0.1, 1],
+    [-1.1, -0.6, 0.1, -1, -0.1],
+    [1.1, -0.6, 0.1, 1, -0.1],
+    [0.1, -0.62, 0.7, 0.1, -0.2],
+  ])
+    leaf(o, [x * 0.75, y * 0.8, z], [dx, dy, 0.35], 0.85, 0.042);
+  for (let i = 0; i < 13; i++) {
+    const a = i * 2.4,
+      r = 0.1 + 0.05 * (i % 3);
+    stem(
+      o,
+      [
+        add(K2, [Math.cos(a) * 0.05, 0, Math.sin(a) * 0.05]),
+        [Math.cos(a) * r * 0.6, -1.8, Math.sin(a) * r * 0.6],
+        [Math.cos(a) * r * 1.6, -2.2, Math.sin(a) * r * 1.6],
+        [Math.cos(a) * r * 3, -2.75, Math.sin(a) * r * 3],
+      ],
+      0.022,
+      2,
+      0.04,
+    );
+  }
+  for (let y = -1.68; y < -1.4; y += 0.036)
+    strand(
+      o,
+      (t) => [
+        (0.17 + (y + 1.55) ** 2 * 2) * Math.cos(t * 6.2832 + y * 20),
+        y,
+        (0.17 + (y + 1.55) ** 2 * 2) * Math.sin(t * 6.2832 + y * 20),
+      ],
+      () => [0, 1, 0],
+      0.038,
+      () => [1, 0.55, 0.7],
+      null,
+      { off: 0, max: 6 },
+    );
+  for (const s of [-1, 1]) {
+    const S = (u, v) => [
+      s * (0.12 + 0.62 * Math.sin(u * Math.PI) * 0.9 * (1 - 0.2 * u)),
+      -1.53 + 0.3 * Math.sin(u * 2 * Math.PI) * 0.9 + v * 0.03,
+      0.2 + v * 0.09 + 0.05 * Math.sin(u * 6),
+    ];
+    surf(o, S, "u", rng(-1, 1, 5), 0.04, () => [1, 0.6, 0.74], null);
+    const Q2 = (u, v) => [
+      s * (0.08 + 0.36 * u) + v * 0.05,
+      -1.6 - 0.85 * u,
+      0.22 + 0.06 * Math.sin(u * 7),
+    ];
+    surf(
+      o,
+      Q2,
+      "u",
+      rng(-1, 1, 4),
+      0.04,
+      () => [0.98, 0.48, 0.64],
+      null,
+    );
+  }
+  return o;
+};
+var PW = 2.5;
+var PH = 3.1;
+var PY = -0.12;
+var portrait = () => {
+  const o = [],
+    h = 0.0185;
+  for (let y = PH / 2; y > -PH / 2; y -= h * 1.02) {
+    let x = -PW / 2 - R() * 0.1;
+    while (x < PW / 2) {
+      const f = pick(),
+        w = h * f.as;
+      o.push({
+        p: [x + w / 2, y + PY, 0],
+        T: [1, 0, 0],
+        N: [0, 0, 1],
+        c: [0, 0, 0],
+        h: h * 1.3,
+        f,
+      });
+      x += w + h * 0.18;
+    }
+  }
+  return o;
+};
+var VS = `#version 300 es
+precision highp float;uniform mat4 V,P;uniform float t,time,wild,pa,pb;uniform vec2 gather;uniform vec4 G[40],O[40];uniform vec3 core;uniform vec4 B0,B1;uniform float clipY;
+vec3 rod(vec3 v,vec3 k,float a){float c=cos(a),s=sin(a);return v*c+cross(k,v)*s+k*dot(k,v)*(1.-c);}
+layout(location=0)in vec2 q;layout(location=1)in vec4 rnd;
+layout(location=2)in vec4 a0;layout(location=3)in vec4 a1;layout(location=4)in vec4 a2;layout(location=5)in vec4 a3;
+layout(location=6)in vec4 b0;layout(location=7)in vec4 b1;layout(location=8)in vec4 b2;layout(location=9)in vec4 b3;
+out vec2 uv,lp;out vec3 col;out float d,al,pm;
+void main(){float k=clamp((t*(1.+wild*.55)-rnd.x*.55*wild),0.,1.);k=k*k*(3.-2.*k);
+ vec3 p=mix(a0.xyz,b0.xyz,k),T=normalize(mix(a1.xyz,b1.xyz,k)+1e-4),N=normalize(mix(a2.xyz,b2.xyz,k)+1e-4);
+ float s=mix(a0.w,b0.w,k),e=sin(k*3.14159)*wild,an=rnd.y*6.283;
+ int si=int(b3.w+.5);vec4 g0=G[si],o0=O[si];float bg=g0.w,cr=cos(o0.w),sr=sin(o0.w);
+ vec3 bc=vec3(0),bx=vec3(0,1,0);float bl=1.;if(si==0){bc=B0.xyz;bx=B1.xyz;bl=mix(1.,B0.w,smoothstep(.05,.95,k));}else if(si<21){bc=g0.xyz;bx=o0.xyz;bl=o0.w;}
+ if(bl<.999){vec3 L=p-bc;float r=length(L)+1e-5,th=acos(clamp(dot(L/r,bx),-1.,1.));float w=si>0?1.:B1.w>.5?step(b3.y*.9,b3.x):(1.-smoothstep(1.9,2.5,th))*(1.-smoothstep(1.9,2.4,r));float b=clamp(bl*1.45-.45*min(1.,th/1.6),0.,1.);b=b*b*(3.-2.*b);float da=-th*(1.-mix(.16,1.,b))*w;vec3 ax=cross(bx,L);if(length(ax)>1e-4){ax=normalize(ax);p=bc+rod(L,ax,da)*mix(1.,mix(.80,1.,b),w);T=rod(T,ax,da);N=rod(N,ax,da);}s*=mix(1.,mix(.72,1.,b),w);if(si==0)p-=bx*B1.w*.34*(1.-b)*w;}
+ if(si>0){vec3 L=(p-g0.xyz)*bg;if(si>35){mat3 qq=mat3(cr,0.,-sr,0.,1.,0.,sr,0.,cr);L=qq*L;T=qq*T;N=qq*N;}else if(si>23){mat3 q1=mat3(cr,0.,-sr,0.,1.,0.,sr,0.,cr),q2=mat3(1.,0.,0.,0.,cr,sr,0.,-sr,cr),qq=q1*q2;L=qq*L;T=qq*T;N=qq*N;}p=g0.xyz+L+(si<21?vec3(0):o0.xyz);s*=bg<.02?0.:mix(.45,1.,min(bg,1.));if(si>35)s*=(1.-smoothstep(1.25,1.8,bg))*smoothstep(.40,.95,bg);}
+ if(si>20&&si<36&&p.y<clipY)s=0.;
+ p+=vec3(cos(an+k*3.),rnd.z*1.6-.8,sin(an+k*3.))*e*(.35+rnd.z*.75);T=normalize(T+vec3(cos(an),.3*sin(an*3.),sin(an))*e*.9);
+ float g=clamp((time-gather.x-rnd.x*gather.y*.6)/(gather.y*.4+.01),0.,1.);g=1.-pow(1.-g,3.);
+ vec3 far=vec3(cos(an)*(1.6+3.*rnd.z),rnd.w*7.-3.6,sin(an)*(1.4+2.4*rnd.z)-.6)+vec3(sin(time*.4+an*3.),cos(time*.33+an*5.),0)*.2;
+ vec3 T0=normalize(vec3(cos(an*7.),.25*sin(an*5.),.5*sin(an*7.)));p=mix(far,p,g);p.xz+=vec2(cos(an+g*4.),sin(an+g*4.))*g*(1.-g)*1.1;T=normalize(mix(T0,T,g)+1e-4);s=mix(.055+.03*rnd.w,s,g);
+ vec4 I=k<.5?vec4(a1.w,a2.w,a3.xy):vec4(b1.w,b2.w,b3.xy);
+ mat3 M=mat3(V);vec3 E=(V*vec4(p,1)).xyz,tv=M*T,nv=M*N;if(dot(nv,E)>0.)nv=-nv;vec3 sv=cross(nv,tv);sv=length(sv)<.02?vec3(0,1,0):normalize(sv);if(tv.x<0.){tv=-tv;sv=-sv;}
+ if(si>35)s*=smoothstep(.16,.46,abs(nv.z));
+ vec3 of=T*q.x*.5*I.y*s;lp=p.xy+vec2(q.x*.5*I.y*s,q.y*.5*s);
+ E+=tv*q.x*.5*I.y*s+sv*q.y*.5*s;
+ uv=vec2(q.x*.5+.5,.5-q.y*.5)*vec2(I.y*64./2048.,64./2048.)+vec2(floor(I.x)*.25,fract(I.x));
+ col=mix(a3.rgb,b3.rgb,k);if(si>0&&si<21)col=mix(core,col,smoothstep(.25,1.,bg));col*=(1.+.30*max(0.,dot(nv,normalize(vec3(-.4,.55,.8)))));col=mix(mix(vec3(1.,.35,.58),vec3(1.,.85,.9),rnd.w)*.75,col,g);
+ pm=mix(pa,pb,smoothstep(.55,1.,k))*g;al=smoothstep(0.,.5,time+1.-rnd.x*.8);d=-E.z;gl_Position=P*vec4(E,1);if(s<.004)gl_Position=vec4(9,9,9,1);}`;
+var FS = `#version 300 es
+precision highp float;in vec2 uv,lp;in vec3 col;in float d,al,pm;uniform sampler2D tex,face;uniform float D,fogk,flash;out vec4 o;
+void main(){float a=texture(tex,uv,-.8).r*1.75*al;if(a<.12&&pm<.02)discard;vec3 c=mix(col,vec3(0),clamp((d-D+.55)*fogk,0.,.80));
+ vec2 f=vec2(lp.x/2.5+.5,.5-(lp.y+.12)/3.1);vec3 g=texture(face,f).rgb;if(f.x<0.||f.x>1.||f.y<0.||f.y>1.)g=vec3(0);float A=min(a,1.);c=mix(c,g*(.50+.72*A),pm);c*=1.+flash;if(max(c.r,max(c.g,c.b))<.02)discard;o=vec4(c,mix(A,1.,pm));}`;
+var pr = gl.createProgram();
+for (const [t, s] of [
+  [gl.VERTEX_SHADER, VS],
+  [gl.FRAGMENT_SHADER, FS],
+]) {
+  const h = gl.createShader(t);
+  gl.shaderSource(h, s);
+  gl.compileShader(h);
+  if (!gl.getShaderParameter(h, gl.COMPILE_STATUS))
+    throw Error(gl.getShaderInfoLog(h));
+  gl.attachShader(pr, h);
+}
+gl.linkProgram(pr);
+var UL = {};
+var U = (n) =>
+  n in UL ? UL[n] : (UL[n] = gl.getUniformLocation(pr, n));
+var atlas = (own) => {
+  const mk = (w, h) => {
+    const a2 = document.createElement("canvas");
+    a2.width = w;
+    a2.height = h;
+    const x2 = a2.getContext("2d", { willReadFrequently: w < 200 });
+    x2.fillStyle = "#000";
+    x2.fillRect(0, 0, w, h);
+    x2.fillStyle = x2.strokeStyle = "#fff";
+    x2.lineWidth = 3.2;
+    x2.font =
+      window.AF ||
+      '400 92px Mazzard,system-ui,"Noto Sans",sans-serif';
+    x2.textBaseline = "middle";
+    return [a2, x2];
+  };
+  const look = (t) => {
+      const [, x2] = mk(128, 128);
+      x2.fillText(t, 8, 64);
+      return x2.getImageData(0, 0, 128, 128).data.join();
+    },
+    b1 = look("􏿾"),
+    b2 = look("͸"),
+    ok = (t) => {
+      const g = look([...t][0]);
+      return g != b1 && g != b2;
+    };
+  let main = (own || []).filter(ok);
+  const mine = main.length > 0;
+  if (!mine) main = LOVE.filter(ok).slice(0, 100);
+  window.MAIN = main;
+  const ny = mine ? [] : NYW,
+    short = mine
+      ? [
+          ...new Set(
+            main
+              .flatMap((t) => t.split(/\s+/))
+              .map((t) => t.replace(/[.,!?:;«»"()]/g, ""))
+              .filter((t) => t.length > 2 && t.length < 9),
+          ),
+        ].slice(0, 40)
+      : [];
+  const XT = window.LETTER || [];
+  const all = [...main, ...ny, ...short].slice(0, 128 - XT.length);
+  const nA = all.length;
+  all.push(...XT);
+  const [a, x] = mk(AW, AW);
+  ph = all.map((t, i) => {
+    const c = i >> 5,
+      y = (i % 32) * RH;
+    x.fillText(t, c * CW + 8, y + 64, CW - 24);
+    x.strokeText(t, c * CW + 8, y + 64, CW - 24);
+    return {
+      y: y / AW + c,
+      as: Math.min(CW, x.measureText(t).width + 16) / RH,
+    };
+  });
+  const A = main.length,
+    B = A + ny.length;
+  SETS = {
+    love: ph.slice(0, A),
+    ny: mine ? ph.slice(0, A) : ph.slice(A, B),
+    few: ph.slice(B, nA),
+  };
+  window.XP = ph.slice(nA);
+  tex(a, 0);
+};
+var tex = (a, u) => {
+  gl.activeTexture(gl.TEXTURE0 + u);
+  gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+  gl.texImage2D(
+    gl.TEXTURE_2D,
+    0,
+    gl.RGBA,
+    gl.RGBA,
+    gl.UNSIGNED_BYTE,
+    a,
+  );
+  gl.generateMipmap(gl.TEXTURE_2D);
+  gl.texParameteri(
+    gl.TEXTURE_2D,
+    gl.TEXTURE_MIN_FILTER,
+    gl.LINEAR_MIPMAP_LINEAR,
+  );
+  gl.texParameteri(
+    gl.TEXTURE_2D,
+    gl.TEXTURE_WRAP_S,
+    gl.CLAMP_TO_EDGE,
+  );
+  gl.texParameteri(
+    gl.TEXTURE_2D,
+    gl.TEXTURE_WRAP_T,
+    gl.CLAMP_TO_EDGE,
+  );
+};
+var perm = [...Array(W)].map((_, i) => i);
+for (let i = W - 1; i > 0; i--) {
+  const j = (R() * (i + 1)) | 0;
+  [perm[i], perm[j]] = [perm[j], perm[i]];
+}
+var SH = {};
+var info = {};
+var VA;
+var Q;
+var RB;
+var shape = (name, list) => {
+  const n = list.length,
+    d = new Float32Array(W * 16);
+  info[name] = n;
+  for (let i = 0; i < W; i++) {
+    const s = n > W ? list[Math.floor((i * n) / W)] : list[i % n],
+      k = perm[i] * 16;
+    d.set(
+      [
+        ...s.p,
+        i < n ? s.h : 0,
+        ...s.T,
+        s.f.y,
+        ...s.N,
+        s.f.as,
+        ...s.c,
+        s.g || 0,
+      ],
+      k,
+    );
+  }
+  const b = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, b);
+  gl.bufferData(gl.ARRAY_BUFFER, d, gl.STATIC_DRAW);
+  SH[name] = b;
+};
+var glinit = () => {
+  VA = gl.createVertexArray();
+  gl.bindVertexArray(VA);
+  Q = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, Q);
+  gl.bufferData(
+    gl.ARRAY_BUFFER,
+    new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]),
+    gl.STATIC_DRAW,
+  );
+  gl.enableVertexAttribArray(0);
+  gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  RB = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, RB);
+  gl.bufferData(
+    gl.ARRAY_BUFFER,
+    new Float32Array(W * 4).map(R),
+    gl.STATIC_DRAW,
+  );
+  gl.enableVertexAttribArray(1);
+  gl.vertexAttribPointer(1, 4, gl.FLOAT, false, 0, 0);
+  gl.vertexAttribDivisor(1, 1);
+};
+var draw = (time, s) => {
+  const w = cv.width,
+    h = cv.height,
+    asp = w / h,
+    f = 1 / Math.tan(0.33),
+    D = Math.max((1.66 * f) / asp, 2.75 * f) * s.zoom,
+    n = 0.05,
+    z = 60,
+    P = [
+      f / asp,
+      0,
+      0,
+      0,
+      0,
+      f,
+      0,
+      0,
+      0,
+      0,
+      (z + n) / (n - z),
+      -1,
+      0,
+      0,
+      (2 * z * n) / (n - z),
+      0,
+    ];
+  const cy = Math.cos(s.yaw),
+    sy = Math.sin(s.yaw),
+    cx = Math.cos(s.pitch),
+    sx = Math.sin(s.pitch),
+    V = [
+      cy,
+      sx * sy,
+      -cx * sy,
+      0,
+      0,
+      cx,
+      sx,
+      0,
+      sy,
+      -sx * cy,
+      cx * cy,
+      0,
+      (((s.cx || 0) * D) / f) * asp,
+      ((s.cy ?? 0.36) * D) / f,
+      -D,
+      1,
+    ];
+  gl.viewport(0, 0, w, h);
+  gl.clearColor(0, 0, 0, 1);
+  if (!s.keep) gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  gl.enable(gl.DEPTH_TEST);
+  gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE);
+  gl.useProgram(pr);
+  gl.bindVertexArray(VA);
+  for (const [nm, o] of [
+    [s.a, 2],
+    [s.b || s.a, 6],
+  ]) {
+    gl.bindBuffer(gl.ARRAY_BUFFER, SH[nm]);
+    for (let i = 0; i < 4; i++) {
+      gl.enableVertexAttribArray(o + i);
+      gl.vertexAttribPointer(o + i, 4, gl.FLOAT, false, 64, i * 16);
+      gl.vertexAttribDivisor(o + i, 1);
+    }
+  }
+  gl.uniformMatrix4fv(U("V"), false, V);
+  gl.uniformMatrix4fv(U("P"), false, P);
+  gl.uniform4fv(U("G[0]"), s.G);
+  gl.uniform4fv(U("O[0]"), s.O);
+  gl.uniform3fv(U("core"), s.core);
+  gl.uniform4fv(U("B0"), s.B0 || [0, 0, 0, 1]);
+  gl.uniform4fv(U("B1"), s.B1 || [0, 1, 0, 0]);
+  gl.uniform1f(U("clipY"), s.clipY ?? -99);
+  gl.uniform1i(U("tex"), 0);
+  gl.uniform1i(U("face"), 1);
+  gl.uniform2fv(U("gather"), s.gather || [-9, 1]);
+  for (const [k, v] of Object.entries({
+    t: s.b ? s.t : 0,
+    time,
+    wild: s.wild || 0,
+    pa: s.a == "face" ? 1 : 0,
+    pb: (s.b || s.a) == "face" ? 1 : 0,
+    D,
+    fogk: s.fog ?? 0.33,
+    flash: s.flash || 0,
+  }))
+    gl.uniform1f(U(k), v);
+  gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, s.count || W);
+};
+var GOLD = [
+  [0.55, 0.2, 0.04],
+  [1, 0.62, 0.18],
+  [1, 0.93, 0.75],
+];
+var PINK = [
+  [0.45, 0.02, 0.2],
+  [1, 0.3, 0.52],
+  [1, 0.86, 0.92],
+];
+var VIO = [
+  [0.22, 0.06, 0.42],
+  [0.62, 0.36, 0.95],
+  [0.93, 0.86, 1],
+];
+var tree = (o) => {
+  const N = 7;
+  for (let k = 0; k < N; k++) {
+    const t = k / (N - 1),
+      yt = -0.92 + 1.8 * t,
+      R0 = 1.22 * (1 - t) + 0.2,
+      H = 0.62 * (1 - t * 0.45),
+      n = Math.round(46 * (1 - t) + 14);
+    for (let q = 0; q < n; q++) {
+      const a = (q / n) * 6.2832 + k * 0.6,
+        l = rr(0.86, 1.04);
+      strand(
+        o,
+        (u) => {
+          const r = R0 * l * (0.1 + 0.9 * u),
+            y = yt + H * (0.55 - 0.95 * u + 0.28 * u * u * u);
+          return [r * Math.cos(a), y, r * Math.sin(a)];
+        },
+        () => [-Math.sin(a), 0, Math.cos(a)],
+        0.044,
+        (u) =>
+          grad(
+            [
+              [0.09, 0.14, 0.12],
+              [0.27, 0.4, 0.35],
+              [0.66, 0.78, 0.72],
+            ],
+            u * u,
+          ),
+        null,
+        { off: 0, n: 16, max: 11 },
+      );
+    }
+  }
+  for (let g = 0; g < 3; g++)
+    strand(
+      o,
+      (u) => {
+        const t = u,
+          a = t * 15 + g * 2.094,
+          r = (1.3 * (1 - t) + 0.1) * 0.96;
+        return [r * Math.cos(a), -1.1 + 2.1 * t, r * Math.sin(a)];
+      },
+      (u) => [0, 1, 0],
+      0.044,
+      () => [1, 0.74, 0.34],
+      null,
+      { off: 0, n: 260, max: 9 },
+    );
+  for (let i = 0; i < 54; i++) {
+    const t = (i + 0.5) / 54,
+      y = -1.12 + 1.95 * t,
+      R0 = 1.3 * (1 - t) + 0.13,
+      a = i * 2.4,
+      c = [
+        [1, 0.3, 0.52],
+        [1, 0.95, 0.97],
+        [1, 0.5, 0.68],
+      ][i % 3];
+    for (let j = 0; j < 5; j++)
+      strand(
+        o,
+        (u) => {
+          const b = u * 6.283,
+            r = 0.085 * Math.sin(((j + 0.6) / 5) * 3.14);
+          return [
+            R0 * Math.cos(a) + r * Math.cos(b),
+            y + 0.085 * Math.cos(((j + 0.6) / 5) * 3.14),
+            R0 * Math.sin(a) + r * Math.sin(b),
+          ];
+        },
+        () => [0, 1, 0],
+        0.036,
+        () => c,
+        null,
+        { off: 0, n: 12, max: 5 },
+      );
+  }
+  for (let i = 0; i < 5; i++)
+    for (let j = -3; j <= 3; j++) {
+      const a = i * 1.2566;
+      strand(
+        o,
+        (u) => {
+          const w = ((1 - u) * 0.075 * j) / 3;
+          return [
+            Math.sin(a) * 0.34 * u + Math.cos(a) * w,
+            1.36 + Math.cos(a) * 0.34 * u - Math.sin(a) * w,
+            0.05,
+          ];
+        },
+        () => [0, 0, 1],
+        0.034,
+        () => [1, 0.86, 0.52],
+        null,
+        { off: 0, n: 6, max: 7 },
+      );
+    }
+};
+var burst = (o, c, R0, cols, n) => {
+  const k = o.length;
+  for (let i = 0; i < n; i++) {
+    const y = 1 - (2 * (i + 0.5)) / n,
+      r = Math.sqrt(1 - y * y),
+      a = i * 2.399963,
+      d = [Math.cos(a) * r, y, Math.sin(a) * r],
+      L = R0 * rr(0.8, 1.08);
+    strand(
+      o,
+      (u) => {
+        const t = 0.1 + 0.9 * u;
+        return [
+          c[0] + d[0] * L * t,
+          c[1] + d[1] * L * t - 0.16 * R0 * t * t,
+          c[2] + d[2] * L * t * 0.8,
+        ];
+      },
+      () => [d[2] + 0.01, 0.2, -d[0]],
+      0.052,
+      (u) => grad(cols, u),
+      null,
+      { off: 0, n: 14, max: 9 },
+    );
+  }
+  for (let q = k; q < o.length; q++) o[q].o = c;
+};
+var fall = (l) =>
+  l.map((w) =>
+    w.o
+      ? {
+          ...w,
+          p: [
+            w.o[0] + (w.p[0] - w.o[0]) * 1.16,
+            w.o[1] + (w.p[1] - w.o[1]) * 1.1 - 0.34,
+            w.o[2] + (w.p[2] - w.o[2]) * 1.16,
+          ],
+          c: w.c.map((x) => x * 0.55),
+        }
+      : w,
+  );
+var fir = () => {
+  const o = [];
+  tree(o);
+  burst(o, [-1.02, 1.62, -1.5], 1.05, PINK, 120);
+  burst(o, [1.12, 1.4, -1.6], 0.95, VIO, 110);
+  burst(o, [-1.35, 0.45, -1.7], 0.75, GOLD, 80);
+  return o;
+};
+var point = (l) =>
+  l.map((w) =>
+    w.o
+      ? {
+          ...w,
+          p: w.o.map((c, i) => c + (w.p[i] - c) * 0.03),
+          h: w.h * 0.04,
+        }
+      : w,
+  );
+var KIND = {
+  rose: () => plant("rose"),
+  daisy: () => plant("daisy", norm([0, 0.55, 0.85])),
+  peony: () => plant("peony"),
+  poppy: () => plant("poppy", norm([0, 0.62, 0.78])),
+  hydra: () =>
+    plant("hydra", norm([0, 0.9, 0.42]), 1, [0, 0.05, 0], 0.98),
+  lotus: () => {
+    const o = FL.lotus(
+      place(norm([0, 1, 0.3]), 1.05, [0, -0.25, 0]),
+      1,
+    );
+    for (const [x, y, z, r] of [
+      [-0.95, -0.98, 0.15, 0.62],
+      [1, -1.06, 0.05, 0.7],
+      [0.05, -1.24, 0.55, 0.8],
+    ])
+      for (let q = 0.1; q < r; q += 0.062)
+        strand(
+          o,
+          (t) => [
+            x + q * Math.cos(0.35 + t * 5.7),
+            y - 0.03 * q,
+            z + q * Math.sin(0.35 + t * 5.7) * 0.9,
+          ],
+          (t) => [
+            -Math.cos(0.35 + t * 5.7),
+            0,
+            -Math.sin(0.35 + t * 5.7),
+          ],
+          0.046,
+          () => {
+            const z2 = rr(0.6, 1.05) * (q > r - 0.07 ? 1.25 : 1);
+            return SG.map((c) => c * z2);
+          },
+          null,
+          { off: 0, n: 40 },
+        );
+    return o;
+  },
+  sakura,
+  orchid,
+  roses: () =>
+    bouquet(
+      [
+        ["rose", 0, 0.36, 0.66, 0.5],
+        ["rose", -0.62, 0.42, 0.42, 0.47],
+        ["rose", 0.62, 0.46, 0.42, 0.47],
+        ["rose", -0.32, 1, 0.18, 0.45],
+        ["rose", 0.36, 1.04, 0.16, 0.45],
+        ["rose", -1.1, 0.02, 0.16, 0.42],
+        ["rose", 1.1, 0.06, 0.16, 0.42],
+        ["rose", 0.36, -0.24, 0.66, 0.45],
+        ["rose", -0.36, -0.26, 0.66, 0.45],
+        ["rose", -0.95, 0.8, -0.05, 0.4],
+        ["rose", 1, 0.84, -0.05, 0.4],
+        ["rose", -0.86, -0.52, 0.36, 0.38],
+        ["rose", 0.88, -0.5, 0.36, 0.38],
+        ["rose", 0.02, 1.48, -0.1, 0.38],
+      ],
+      [
+        [
+          [0.3, 0, 0.05],
+          [0.74, 0.03, 0.13],
+          [1, 0.16, 0.28],
+          [1, 0.72, 0.76],
+        ],
+      ],
+    ),
+  tulip: () => plant("tulip", norm([0, 1, 0.3]), 1, [0, -0.25, 0]),
+  lily: () => plant("lily"),
+  mum: () => plant("mum"),
+  sun: () => plant("sun", norm([0, 0.45, 0.9])),
+  bouq: bouquet,
+  face: portrait,
+  tree: () => point((FIR = fir())),
+  tree1: () => FIR,
+  tree2: () => fall(FIR),
+};
+var FIR;
+var VIEW = {
+  daisy: { zoom: 1.08, pitch: 0.1, dy: 0 },
+  peony: { zoom: 0.98, pitch: 0.24, dy: 0 },
+  lotus: { zoom: 1.1, pitch: 0.3, dy: -0.1 },
+  poppy: { zoom: 1.06, pitch: 0.12, dy: 0 },
+  hydra: { zoom: 1.06, pitch: 0.16, dy: 0 },
+  sakura: { zoom: 1.16, pitch: 0.04, dy: -0.08 },
+  orchid: { zoom: 1.36, pitch: 0.04, dy: -0.06 },
+  roses: { zoom: 1.16, pitch: 0.1, dy: -0.1 },
+  face: { zoom: 0.8, pitch: 0.02, dy: 0.02 },
+  tree: { zoom: 1.2, pitch: 0.1, dy: -0.12 },
+  rose: { zoom: 0.92, pitch: 0.3, dy: 0 },
+  tulip: { zoom: 1.02, pitch: 0.14, dy: 0.04 },
+  lily: { zoom: 0.98, pitch: 0.22, dy: 0.02 },
+  mum: { zoom: 0.98, pitch: 0.22, dy: 0 },
+  sun: { zoom: 1.12, pitch: 0.08, dy: 0 },
+  bouq: { zoom: 1.16, pitch: 0.1, dy: -0.1 },
+};
+var hp = (u, k) => {
+  const t = u * 6.2832;
+  return [
+    k * Math.pow(Math.sin(t), 3),
+    (k *
+      (13 * Math.cos(t) -
+        5 * Math.cos(2 * t) -
+        2 * Math.cos(3 * t) -
+        Math.cos(4 * t))) /
+      16 -
+      0.1,
+  ];
+};
+var still = matchMedia("(prefers-reduced-motion:reduce)").matches;
+var GR = [0.34, 0.47, 0.42];
+var back = (u) =>
+  Math.pow(Math.sin(Math.PI * Math.min(1, u * 0.7 + 0.1)), 0.55);
+var openRose = (o, M, P) => {
+  for (let i = 0; i < 11; i++) {
+    const l = i / 10,
+      phi = i * 2.4,
+      sp = mix(2.3, 1.05, l),
+      Rt = mix(0.06, 0.42, l),
+      H = mix(0.66, 0.5, l),
+      S = (u, v) => {
+        const r =
+            Rt * (0.5 + 0.5 * Math.sin(u * 1.5708)) * (1 + v * 0.12) +
+            0.05 * u * u * u * l,
+          y = H * u - 0.02 + 0.035 * Math.sin(v * 5 + i) * u * u,
+          t = phi + v * sp;
+        return [r * Math.cos(t), y, r * Math.sin(t)];
+      };
+    surf(
+      o,
+      S,
+      "v",
+      rng(mix(0.7, 0.3, l), 1, Math.round(mix(3, 7, l))),
+      0.04,
+      (u, v) =>
+        grad(P, 0.16 + 0.3 * l + 0.34 * Math.pow(u, 3) - 0.1 * v * v),
+      M,
+      { n: 24, max: 8 },
+    );
+  }
+  for (const [n, L, a, k, w, y, q] of [
+    [5, 0.6, 0.34, 0.55, 0.46, 0.02, 8],
+    [5, 0.86, 0.72, 0.62, 0.58, -0.02, 10],
+    [6, 1.1, 1.02, 0.66, 0.62, -0.06, 11],
+    [6, 1.34, 1.24, 0.72, 0.72, -0.1, 13],
+  ])
+    for (let i = 0; i < n; i++) {
+      const j = rr(-1, 1),
+        phi = ((i + a * 1.7) * 6.2832) / n + j * 0.06,
+        c = (u, v) =>
+          grad(
+            P,
+            0.1 +
+              0.62 * Math.pow(u, 1.25) +
+              (u > 0.92 ? 0.1 : 0) +
+              (Math.abs(v) > 0.92 ? 0.06 : 0) -
+              0.06 * Math.cos(v * 9) * u,
+          );
+      petal(
+        o,
+        M,
+        phi,
+        0.12,
+        y,
+        L * (1 + j * 0.05),
+        a + j * 0.05,
+        k + j * 0.12,
+        w,
+        back,
+        c,
+        q,
+        0.046,
+        0.045,
+        0.24,
+        18,
+      );
+      const S = (u, v) => {
+        const [r, yy, g] = arc(
+            phi,
+            0.12,
+            y,
+            L * (1 + j * 0.05),
+            a + j * 0.05,
+            k + j * 0.12,
+            u,
+          ),
+          W2 = w * back(u),
+          z =
+            v * v * W2 * 0.24 +
+            0.045 * Math.sin(v * 7 + phi * 5) * u * u * u;
+        return [
+          (r - Math.cos(g) * z) * Math.cos(phi) -
+            Math.sin(phi) * v * W2,
+          yy + Math.sin(g) * z,
+          (r - Math.cos(g) * z) * Math.sin(phi) +
+            Math.cos(phi) * v * W2,
+        ];
+      };
+      surf(o, S, "v", [1], 0.04, () => grad(P, 0.93), M, {
+        n: 30,
+        max: 4.2,
+        off: 0,
+      });
+    }
+  return o;
+};
+var PN = [
+  [0.3, 0.01, 0.13],
+  [1, 0.08, 0.41],
+  [1, 0.44, 0.68],
+  [1, 0.85, 0.92],
+];
+var PW2 = [
+  [0.07, 0, 0.02],
+  [0.4, 0.01, 0.11],
+  [0.86, 0.05, 0.27],
+  [1, 0.4, 0.54],
+];
+var RED = [
+  [
+    [0.26, 0, 0.04],
+    [0.82, 0.04, 0.14],
+    [1, 0.24, 0.26],
+    [1, 0.74, 0.7],
+  ],
+  [
+    [0.3, 0.02, 0.03],
+    [0.95, 0.18, 0.12],
+    [1, 0.42, 0.34],
+    [1, 0.82, 0.74],
+  ],
+  [
+    [0.24, 0, 0.09],
+    [0.8, 0.03, 0.26],
+    [1, 0.22, 0.44],
+    [1, 0.72, 0.8],
+  ],
+];
+var PL = [
+  [0.3, 0.01, 0.04],
+  [0.92, 0.05, 0.12],
+  [1, 0.3, 0.34],
+  [1, 0.8, 0.82],
+];
+var lycoris = (o, M) => {
+  for (let q = 0; q < 5; q++) {
+    const f = q * 1.2566 + 0.5,
+      ax = norm([Math.cos(f), 0.34 + 0.3 * (q % 2), Math.sin(f)]),
+      Q2 = place(
+        ax,
+        1,
+        ax.map((x) => x * 0.16),
+        q * 1.3,
+      ),
+      MM = { s: M.s, v: (x) => M.v(Q2.v(x)), p: (x) => M.p(Q2.p(x)) };
+    for (let i = 0; i < 6; i++) {
+      const phi = i * 1.0472 + q,
+        j = rr(-1, 1),
+        L = 1.62 + 0.14 * j,
+        k = 3.5 + 0.4 * j,
+        S = (u, v) => {
+          const [r, y, g] = arc(
+              phi,
+              0.03,
+              0.06,
+              L,
+              0.3,
+              k,
+              Math.pow(u, 1.25),
+            ),
+            w =
+              0.082 *
+              Math.pow(
+                Math.sin(Math.PI * Math.min(1, u * 0.84 + 0.1)),
+                0.55,
+              ) *
+              (1 + 0.16 * Math.sin(u * 23 + i)),
+            z = 0.03 * Math.sin(u * 21 + v * 2 + i * 2);
+          return [
+            (r - Math.cos(g) * z) * Math.cos(phi) -
+              Math.sin(phi) * v * w,
+            y + Math.sin(g) * z,
+            (r - Math.cos(g) * z) * Math.sin(phi) +
+              Math.cos(phi) * v * w,
+          ];
+        };
+      surf(
+        o,
+        S,
+        "u",
+        [-1, -0.33, 0.33, 1],
+        0.034,
+        (u, v) =>
+          grad(
+            PL,
+            0.16 +
+              0.4 * u +
+              0.26 * Math.pow(Math.max(0, Math.sin(u * 7 + i)), 2) +
+              (Math.abs(v) > 0.9 ? 0.16 : 0),
+          ),
+        MM,
+        { n: 34, max: 3 },
+      );
+    }
+  }
+  for (let i = 0; i < 34; i++) {
+    const f = i * 2.4,
+      a = 0.62 + (0.55 * ((i * 7) % 10)) / 10,
+      L = 1.75 + (0.3 * ((i * 3) % 7)) / 7,
+      c = (u) => {
+        const [r, y] = arc(f, 0.06, 0.1, L, a + 0.62, -1.15, u);
+        return [r * Math.cos(f), y, r * Math.sin(f)];
+      };
+    strand(
+      o,
+      c,
+      () => [-Math.sin(f), 0, Math.cos(f)],
+      0.034,
+      (u) => (u > 0.93 ? [1, 0.86, 0.62] : grad(PL, 0.3 + 0.3 * u)),
+      M,
+      { off: 0, n: 20, max: 9 },
+    );
+    const e = c(1);
+    strand(
+      o,
+      (u) =>
+        add(e, [
+          -Math.sin(f) * (u - 0.5) * 0.1,
+          0.02,
+          Math.cos(f) * (u - 0.5) * 0.1,
+        ]),
+      () => [0, 1, 0.1],
+      0.04,
+      () => [1, 0.88, 0.66],
+      M,
+      { off: 0, max: 4 },
+    );
+  }
+  return o;
+};
+FL.open = (M) => openRose([], M, PN);
+FL.wine = (M) => openRose([], M, PW2);
+var RI = 0;
+FL.alye = (M, b = 1) => FL.rose(M, 0.86, RED[RI % 3], 0.95);
+FL.likoris = (M) => lycoris([], M);
+var tall = (k, ax, tre) => {
+  const o = FL[k](place(ax, 1, [0, 0, 0]), 1);
+  stem(
+    o,
+    [
+      [0, -0.06, 0],
+      [0.02, -1.4, -0.05],
+      [-0.05, -2.8, -0.1],
+      [-0.02, -4.4, -0.1],
+    ],
+    tre ? 0.06 : 0.07,
+    tre ? 7 : 9,
+    0.044,
+    GR,
+  );
+  if (tre)
+    for (const [y, s] of [
+      [-1.35, -1],
+      [-1.62, 1],
+      [-2.15, 1],
+      [-2.45, -1],
+    ]) {
+      const b = [0.01, y, -0.03],
+        e = [s * 0.42, y + 0.16, 0.12];
+      strand(
+        o,
+        (u) => mv(b, e, u),
+        () => [0, 1, 0],
+        0.04,
+        () => GR,
+        null,
+        { off: 0 },
+      );
+      leaf(o, e, [s * 0.9, 0.35, 0.3], 0.62, 0.034);
+      leaf(o, mv(b, e, 0.72), [s * 0.45, 1, 0.25], 0.5, 0.034);
+      leaf(o, mv(b, e, 0.72), [s * 0.65, -0.7, 0.45], 0.5, 0.034);
+    }
+  return o;
+};
+var K = {
+  open: ["Роза раскрытая", PN, 7, 1.42],
+  wine: ["Роза винная", PW2, 7, 1.42],
+  alye: ["Алые розы", RED[0], 19, 1.1],
+  likoris: ["Ликорис", PL, 7, 1.34],
+  rose: [
+    "Роза",
+    [
+      [0.34, 0.01, 0.15],
+      [1, 0.09, 0.42],
+      [1, 0.46, 0.69],
+      [1, 0.84, 0.91],
+    ],
+    7,
+    1.18,
+  ],
+  peony: [
+    "Пион",
+    [
+      [0.34, 0.02, 0.24],
+      [0.98, 0.16, 0.6],
+      [1, 0.54, 0.84],
+      [1, 0.88, 0.97],
+    ],
+    7,
+    1.3,
+  ],
+  tulip: [
+    "Тюльпан",
+    [
+      [0.4, 0.03, 0.06],
+      [1, 0.2, 0.24],
+      [1, 0.5, 0.46],
+      [1, 0.87, 0.82],
+    ],
+    11,
+    0.95,
+  ],
+  mum: [
+    "Хризантема",
+    [
+      [0.24, 0.03, 0.36],
+      [0.8, 0.2, 0.95],
+      [0.92, 0.55, 1],
+      [0.99, 0.88, 1],
+    ],
+    7,
+    1.42,
+  ],
+  lily: [
+    "Лилия",
+    [
+      [0.45, 0.06, 0.22],
+      [1, 0.28, 0.55],
+      [1, 0.74, 0.86],
+      [1, 0.97, 0.99],
+    ],
+    7,
+    1.52,
+  ],
+  sun: [
+    "Подсолнух",
+    [
+      [0.36, 0.12, 0.03],
+      [1, 0.42, 0.05],
+      [1, 0.66, 0.2],
+      [1, 0.9, 0.62],
+    ],
+    7,
+    1.42,
+  ],
+  daisy: [
+    "Ромашка",
+    [
+      [0.42, 0.3, 0.4],
+      [0.86, 0.66, 0.8],
+      [1, 0.9, 0.96],
+      [1, 1, 1],
+    ],
+    11,
+    1.34,
+  ],
+  sakura: [
+    "Сакура",
+    [
+      [0.5, 0.1, 0.26],
+      [1, 0.38, 0.62],
+      [1, 0.68, 0.82],
+      [1, 0.92, 0.96],
+    ],
+    9,
+    1.15,
+  ],
+  orchid: [
+    "Орхидея",
+    [
+      [0.3, 0.02, 0.32],
+      [0.92, 0.14, 0.74],
+      [1, 0.52, 0.88],
+      [1, 0.88, 0.98],
+    ],
+    9,
+    1.12,
+  ],
+  hydra: [
+    "Гортензия",
+    [
+      [0.08, 0.08, 0.42],
+      [0.3, 0.34, 1],
+      [0.56, 0.62, 1],
+      [0.88, 0.92, 1],
+    ],
+    7,
+    1.12,
+  ],
+  lotus: [
+    "Лотос",
+    [
+      [0.44, 0.05, 0.24],
+      [1, 0.26, 0.56],
+      [1, 0.64, 0.78],
+      [1, 0.93, 0.93],
+    ],
+    7,
+    1.42,
+  ],
+  poppy: [
+    "Мак",
+    [
+      [0.36, 0.01, 0.04],
+      [1, 0.08, 0.16],
+      [1, 0.36, 0.38],
+      [1, 0.8, 0.74],
+    ],
+    9,
+    1.3,
+  ],
+};
+var SH0 = {
+  mum: 0.7,
+  lily: 0.84,
+  daisy: 0.92,
+  lotus: 0.9,
+  sakura: 0.9,
+  hydra: 0.88,
+};
+var RAW = { open: 1, wine: 1, alye: 1, likoris: 1 };
+var isLeaf = (c) => c[1] >= c[0] * 0.98 && c[1] > c[2] * 1.03;
+var yel = (c) =>
+  c[0] > 0.7 &&
+  c[2] < c[1] * 0.72 &&
+  (c[1] > 0.68 || (c[1] > 0.42 && c[2] < 0.2));
+var lum = (c) => c[0] * 0.35 + c[1] * 0.5 + c[2] * 0.15;
+var paint = (k, l, rad) => {
+  if (RAW[k]) {
+    for (const w of l)
+      if (isLeaf(w.c)) {
+        const m = lum(w.c) * (k == "wine" ? 1.25 : 1.5);
+        w.c = GR.map((x) => x * Math.min(1.2, m));
+      } else
+        w.c = w.c.map((x) => Math.min(1, x * (0.88 + 0.24 * R())));
+    return l;
+  }
+  const P = K[k][1],
+    own = l.filter(
+      (w) =>
+        !isLeaf(w.c) && !(yel(w.c) && k != "sun" && k != "tulip"),
+    ),
+    L = own.map((w) => lum(w.c)).sort((a, b) => a - b),
+    lo = L[(L.length * 0.04) | 0] || 0,
+    hi = L[(L.length * 0.97) | 0] || 1;
+  for (const w of l) {
+    if (isLeaf(w.c)) {
+      const m = lum(w.c) * 1.5;
+      w.c = GR.map((x) => x * Math.min(1.25, m));
+      continue;
+    }
+    if (k != "sun" && k != "tulip" && yel(w.c)) {
+      w.c = [1, 0.78, 0.42];
+      continue;
+    }
+    const e = Math.min(
+        1,
+        Math.max(0, (lum(w.c) - lo) / (hi - lo || 1)),
+      ),
+      t =
+        Math.min(
+          1,
+          0.1 + (rad ? 0.3 * Math.min(1, rad(w)) : 0.16) + 0.6 * e,
+        ) * (SH0[k] || 1);
+    if (k == "sun" && w.c[0] < 0.5 && w.c[1] < 0.2) {
+      w.c = [0.52, 0.2, 0.07];
+      continue;
+    }
+    w.c = grad(P, t).map((x) => Math.min(1, x * (0.9 + 0.22 * R())));
+  }
+  return l;
+};
+var loose = (w, a) => {
+  const B = cross(w.N, w.T),
+    n = (R() - 0.5) * a;
+  return {
+    ...w,
+    p: add(
+      add(w.p, w.N, (R() - 0.5) * w.h * 1.6 * a),
+      B,
+      (R() - 0.5) * w.h * 1.5 * a,
+    ),
+    T: norm(add(w.T, B, n * 0.34)),
+  };
+};
+var NP = 12;
+var one = (k) =>
+  k == "open"
+    ? plant("open", norm([0, 0.86, 0.51]))
+    : k == "wine"
+      ? tall("wine", norm([0, 1, 0.36]), 1)
+      : k == "alye"
+        ? plant("alye")
+        : k == "likoris"
+          ? tall("likoris", norm([0, 1, 0.2]))
+          : KIND[k]();
+Object.assign(VIEW, {
+  open: { zoom: 0.98, pitch: 0.24, dy: 0 },
+  wine: { zoom: 1.16, pitch: 0.2, dy: 0.06 },
+  alye: { zoom: 0.96, pitch: 0.26, dy: 0 },
+  likoris: { zoom: 1.22, pitch: 0.1, dy: -0.06 },
+});
+var FIELD = [];
+for (let i = 0; i < 20; i++) {
+  const r = i / 19,
+    z = mix(-2.6, 0.55, r),
+    w = mix(2.7, 1.75, r),
+    x = w * (((i * 0.61803 + 0.2) % 1) * 2 - 1),
+    near = Math.abs(x) < 0.42 && z > -1.2;
+  FIELD.push([
+    near ? x + (x < 0 ? -0.75 : 0.75) : x,
+    mix(-0.72, -2.05, Math.pow(r, 0.9)) + 0.1 * Math.sin(i * 2.1),
+    z,
+    0.46 + 0.05 * (i % 3),
+  ]);
+}
+var WW = 2160;
+var HH = 3840;
+var SC = 0.5;
+cv.width = WW * SC;
+cv.height = HH * SC;
+var out = document.createElement("canvas");
+out.width = WW * SC;
+out.height = HH * SC;
+var X = out.getContext("2d", { alpha: false });
+var gs = document.createElement("canvas");
+gs.width = 270;
+gs.height = 480;
+var GX = gs.getContext("2d");
+var g3 = document.createElement("canvas");
+g3.width = 270;
+g3.height = 480;
+var GY = g3.getContext("2d");
+var cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+var sm = (a, b, x) => {
+  x = cl((x - a) / (b - a));
+  return x * x * (3 - 2 * x);
+};
+var spr = (x, d) => {
+  x = cl(x / d);
+  return x ? 1 - Math.pow(1 - x, 3) * Math.cos(x * 4.2) : 0;
+};
+var G = new Float32Array(160);
+var O = new Float32Array(160);
+var PH0 = [...Array(NP)].map((_, i) => ({
+  x: Math.cos(i * 2.4) * (1 + (0.55 * ((i * 7) % 5)) / 4),
+  z: Math.sin(i * 2.4) * 1.1 + 0.3,
+  s: 0.1 + 0.035 * (i % 4),
+  p: i * 0.61,
+  r: 0.5 + 0.13 * (i % 5),
+}));
+var reset = () => {
+  G.fill(0);
+  O.fill(0);
+  G[3] = 1;
+};
+var f0 = 1 / Math.tan(0.33);
+var proj = (p, s) => {
+  const asp = WW / HH,
+    D = Math.max((1.66 * f0) / asp, 2.75 * f0) * s.zoom,
+    cy = Math.cos(s.yaw),
+    sy = Math.sin(s.yaw),
+    cx = Math.cos(s.pitch),
+    sx = Math.sin(s.pitch),
+    x = cy * p[0] + sy * p[2] + (((s.cx || 0) * D) / f0) * asp,
+    y = sx * sy * p[0] + cx * p[1] - sx * cy * p[2] + (s.cy * D) / f0,
+    z = -cx * sy * p[0] + sx * p[1] + cx * cy * p[2] - D;
+  return [
+    (((x * f0) / asp / -z) * 0.5 + 0.5) * WW,
+    (0.5 - ((y * f0) / -z) * 0.5) * HH,
+  ];
+};
+var shot = (T, s, o = {}) => {
+  draw(T, {
+    wild: 0.8,
+    G,
+    O,
+    core: o.core || [1, 0.1, 0.4],
+    pitch: 0.2,
+    yaw: 0,
+    cx: 0,
+    fog: 0.27,
+    ...s,
+  });
+  if (o.orb && o.orb.length) {
+    orbit(o.orb);
+    const G0 = G.slice(36 * 4),
+      O0 = O.slice(36 * 4);
+    G.set([0, 0, 0, 1], 38 * 4);
+    O.fill(0, 38 * 4, 39 * 4);
+    draw(T, {
+      G,
+      O,
+      core: [1, 1, 1],
+      pitch: 0.2,
+      yaw: 0,
+      cx: 0,
+      ...s,
+      a: "orb",
+      b: "orb",
+      t: 0,
+      wild: 0,
+      gather: [-9, 1],
+      flash: 0,
+      fog: 0.24,
+      keep: 1,
+      count: o.orb.length,
+    });
+    G.set(G0, 36 * 4);
+    O.set(O0, 36 * 4);
+  }
+  X.globalCompositeOperation = "source-over";
+  X.globalAlpha = 1;
+  X.filter = "none";
+  X.drawImage(cv, 0, 0, WW, HH);
+  GX.globalCompositeOperation = "source-over";
+  GX.drawImage(cv, 0, 0, 270, 480);
+  GY.globalCompositeOperation = "source-over";
+  if (SOFT) {
+    GY.filter = "blur(7px) brightness(1.55) saturate(1.45)";
+    GY.drawImage(gs, 0, 0);
+    GY.filter = "none";
+  } else blurry();
+  X.globalCompositeOperation = "screen";
+  X.imageSmoothingQuality = "high";
+  X.globalAlpha = cl(o.glow ?? 0.7);
+  if (X.globalAlpha > 0) X.drawImage(g3, 0, 0, WW, HH);
+  X.globalAlpha = 1;
+  if (o.au) {
+    const cy = HH * (0.5 - (s.cy || 0) / 2),
+      g = X.createRadialGradient(0, 0, 0, 0, 0, 1);
+    g.addColorStop(0, `rgba(${o.col},${0.3 * o.au})`);
+    g.addColorStop(0.55, `rgba(${o.col},${0.09 * o.au})`);
+    g.addColorStop(1, `rgba(${o.col},0)`);
+    X.save();
+    X.translate(WW / 2, cy);
+    X.scale(WW * 0.72, HH * 0.44);
+    X.fillStyle = g;
+    X.fillRect(-2, -2, 4, 4);
+    X.restore();
+  }
+  X.globalCompositeOperation = "source-over";
+};
+var OB;
+var orbit = (l) => {
+  const d = new Float32Array(l.length * 16);
+  l.forEach((w, i) =>
+    d.set(
+      [...w.p, w.h, ...w.T, w.f.y, ...w.N, w.f.as, ...w.c, 38],
+      i * 16,
+    ),
+  );
+  if (!OB) {
+    OB = gl.createBuffer();
+    SH.orb = OB;
+  }
+  gl.bindBuffer(gl.ARRAY_BUFFER, OB);
+  gl.bufferData(gl.ARRAY_BUFFER, d, gl.DYNAMIC_DRAW);
+};
+var text = (
+  t,
+  y,
+  a,
+  {
+    f = "300 74px Mono",
+    sp = 6,
+    c = "#fff2f5",
+    heart = 0,
+    sh = 24,
+  } = {},
+) => {
+  if (a <= 4e-3) return;
+  X.save();
+  X.globalAlpha = a;
+  X.font = f;
+  X.letterSpacing = sp + "px";
+  X.textAlign = "center";
+  X.textBaseline = "middle";
+  X.shadowColor = "#000";
+  X.shadowBlur = SC * sh;
+  X.fillStyle = c;
+  const w = X.measureText(t).width;
+  let x = WW / 2 + sp / 2;
+  if (heart !== 0) {
+    const hs = parseFloat(/(\d+)px/.exec(f)[1]) * 1.15;
+    x -= hs * 0.75;
+    X.fillText(t, x, y);
+    X.globalAlpha = a * cl(heart);
+    X.fillStyle = "#ff4d83";
+    X.shadowColor = "#ff1e70";
+    X.shadowBlur = SC * 50;
+    X.beginPath();
+    const k = hs * 0.46 * (0.8 + 0.2 * spr(heart, 1)),
+      hx = x + w / 2 + hs * 0.75;
+    for (let i = 0; i <= 60; i++) {
+      const p = hp(i / 60, k);
+      X.lineTo(hx + p[0], y - p[1] - k * 0.05);
+    }
+    X.fill();
+  } else X.fillText(t, x, y);
+  X.restore();
+};
+var type = (t, y, x, o) => {
+  if (x <= 0) return;
+  const n = Math.min(t.length, Math.floor(x * 10));
+  text(t.slice(0, n) + (n < t.length ? "▏" : ""), y, 1, {
+    ...o,
+    heart:
+      o.heart === void 0
+        ? 0
+        : n == t.length
+          ? cl((x - t.length / 10) * 2.2, 1e-3)
+          : 1e-3,
+  });
+};
+var STAR = [...Array(110)].map((_, i) => [
+  (i * 0.61803) % 1,
+  (i * 0.75488 + 0.13) % 1,
+  0.4 + ((i * 7) % 10) / 10,
+  i * 1.7,
+]);
+var spark = (x, y, r, al, c = "#fff8f2") => {
+  if (al <= 0.01) return;
+  X.globalAlpha = Math.min(1, al);
+  X.fillStyle = c;
+  X.beginPath();
+  for (let i = 0; i < 8; i++) {
+    const a = i * 0.7854,
+      q = i % 2 ? r * 0.1 : r * (i % 4 ? 0.8 : 1.15);
+    X.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q);
+  }
+  X.closePath();
+  X.fill();
+  X.beginPath();
+  X.arc(x, y, r * 0.17, 0, 6.3);
+  X.fill();
+  X.globalAlpha = 1;
+};
+var sky = (T, a, cx, cy, rx, ry) => {
+  X.globalCompositeOperation = "screen";
+  for (const [x, y, r, p] of STAR) {
+    const Q2 = x * WW,
+      Y = y * HH;
+    if (((Q2 - cx) / rx) ** 2 + ((Y - cy) / ry) ** 2 < 1) continue;
+    const tw = 0.45 + 0.55 * Math.sin(T * (0.9 + r) + p);
+    spark(
+      Q2,
+      Y,
+      (r > 1.2 ? 44 : r > 0.8 ? 21 : 10) * (0.8 + 0.3 * tw),
+      a * Math.max(0.06, tw) * 0.9,
+    );
+  }
+  X.globalCompositeOperation = "source-over";
+};
+var REEL = {};
+var MF = '"Mono",monospace';
+var HS = 1.42;
+var HO = [...Array(400)].map((_, i) => {
+  const t = (i / 400) * 6.2832;
+  return [
+    Math.pow(Math.sin(t), 3),
+    (13 * Math.cos(t) -
+      5 * Math.cos(2 * t) -
+      2 * Math.cos(3 * t) -
+      Math.cos(4 * t)) /
+      16 +
+      0.12,
+  ];
+});
+var inH = (x, y) => {
+  let c = false;
+  for (let i = 0, j = 399; i < 400; j = i++) {
+    const a = HO[i],
+      b = HO[j];
+    if (
+      a[1] > y != b[1] > y &&
+      x < ((b[0] - a[0]) * (y - a[1])) / (b[1] - a[1]) + a[0]
+    )
+      c = !c;
+  }
+  return c;
+};
+var edge = (x, y) => {
+  let d = 9;
+  for (const p of HO) {
+    const q = (p[0] - x) ** 2 + (p[1] - y) ** 2;
+    if (q < d) d = q;
+  }
+  return Math.sqrt(d);
+};
+var hz = (x, y) =>
+  0.5 * Math.pow(Math.min(1, edge(x, y) / 0.52), 0.55);
+var ROZ = [
+  [0.42, 0.05, 0.22],
+  [1, 0.3, 0.58],
+  [1, 0.56, 0.76],
+  [1, 0.88, 0.95],
+];
+var heartWords = () => {
+  const o = [];
+  for (const [sc, dim, h, st] of [
+    [1, 1, 0.062, 0.05],
+    [0.86, 0.42, 0.06, 0.075],
+  ])
+    for (const s of [1, -1])
+      for (let y = -1; y < 0.95; y += st) {
+        let a = null;
+        for (let x = -1.05; x <= 1.06; x += 0.01) {
+          const i = inH(x, y);
+          if (i && a === null) a = x;
+          if ((!i || x > 1.05) && a !== null) {
+            let q = a + rr(0, 0.03);
+            const e = x;
+            while (q < e - 0.02) {
+              let f = pick(5.2),
+                w = h * f.as * 0.94;
+              for (let k = 0; k < 14 && q + w > e + 0.03; k++) {
+                f = pick(3.2);
+                w = h * f.as * 0.94;
+              }
+              if (q + w > e + 0.05) break;
+              const c = q + w / 2,
+                z = hz(c, y),
+                dx = 0.03,
+                sl = cl(
+                  (hz(Math.min(e - 5e-3, c + dx), y) -
+                    hz(Math.max(a + 5e-3, c - dx), y)) /
+                    (2 * dx),
+                  -1.6,
+                  1.6,
+                ),
+                n = norm([-sl, 0.25 * y, 1]);
+              const v = dim * rr(0.72, 1.08);
+              o.push({
+                p: [
+                  c * HS * sc,
+                  (y * sc + 0.02) * HS,
+                  s * z * HS * sc,
+                ],
+                T: norm([1, 0, s * sl]),
+                N: [n[0], n[1], s * n[2]],
+                c: grad(ROZ, rr(0.42, 0.8)).map((k) => k * v),
+                h: h * HS * sc,
+                f,
+                g: 0,
+              });
+              q += w + h * 0.16;
+            }
+            a = null;
+          }
+        }
+      }
+  return o;
+};
+var HN = {};
+var heartToFlower = () => {
+  seed = 515;
+  ph = SETS.love;
+  few = SETS.few;
+  const H = heartWords();
+  DN = 0.66;
+  RI = 0;
+  const F = paint("open", one("open"), null).map((w) => ({
+    ...loose(w, 0.8),
+    g: isLeaf(w.c) ? 21 : 0,
+  }));
+  DN = 1;
+  const ord = (l, n) => {
+      const a = [...l].sort((p, q) => q.p[1] - p.p[1]),
+        o = [];
+      for (let i = 0; i < n; i++) {
+        const s = a
+          .slice(
+            Math.floor((i * a.length) / n),
+            Math.floor(((i + 1) * a.length) / n),
+          )
+          .sort((p, q) => p.p[0] - q.p[0]);
+        o.push(s);
+      }
+      return o;
+    },
+    NB = 46,
+    hb = ord(H, NB),
+    fb = ord(F, NB),
+    A = [],
+    B = [];
+  for (let b = 0; b < NB; b++) {
+    const n = Math.max(hb[b].length, fb[b].length);
+    for (let i = 0; i < n; i++) {
+      A.push(hb[b][Math.floor((i * hb[b].length) / n)]);
+      B.push(fb[b][Math.floor((i * fb[b].length) / n)]);
+    }
+  }
+  HN.a = A;
+  HN.b = B;
+  shape("heart", A);
+  shape("rosa", B);
+  window.CNT = [H.length, F.length, A.length, MAIN.length];
+};
+var D0 = 7.5;
+var codeLines = [
+  ["// i love you, in every language", -0.7, 0.15],
+  ["const words = {", 0.15, 0.42],
+  ['  en: "i love you",', 0.42, 0.72],
+  ['  uz: "seni sevaman",', 0.72, 1.05],
+  ['  fr: "je t’aime",', 1, 1.2],
+  ['  ja: "愛してる",', 1.2, 1.35],
+  ['  ar: "أحبكِ",', 1.35, 1.5],
+  ["  // and 90 more", 1.5, 1.8],
+  ["}", 1.8, 1.84],
+  ["", 1.85, 1.87],
+  ["const heart = new Heart(words)", 1.9, 2.45],
+  ["heart.turn(360)", 2.5, 2.95],
+  ["heart.beat()", 3.45 - 0.45 + 0, 3.45],
+  ["", 3.6, 3.62],
+  ["// she likes flowers", 3.7, 4.2],
+  ["const flower = heart.fold()", 4.3, 5.1],
+  ["flower.stem.grow()", 5.6, 6.3],
+  ["flower.bloom()", 6.85, D0 - 0.05],
+  ["", D0 + 0.4, D0 + 0.42],
+  ["for (const petal of flower) {", 8.1, 8.9],
+  ['  petal.open("slowly")', 8.95, 9.6],
+  ["}", 9.65, 9.7],
+  ["", 9.8, 9.82],
+  ["send(flower, her)", 10.2, 10.8],
+];
+var KT =
+  /(\/\/.*)|("[^"]*")|(\b(?:const|let|new|for|of)\b)|(\b(?:heart|flower|petal|words)\b)|(\b[a-zA-Z]+(?=\())|(\b[a-zA-Z]+\b)|(\d+)|(\s+)|(.)/g;
+var kodS = (T, a, y0) => {
+  if (a <= 0) return;
+  const FZ = 60,
+    LN = 104,
+    X0 = 330;
+  X.save();
+  X.font = `300 ${FZ}px ${MF}`;
+  X.letterSpacing = "0px";
+  X.textBaseline = "middle";
+  X.textAlign = "left";
+  const w = X.measureText("0").width;
+  let cur = 0;
+  codeLines.forEach((l, i) => {
+    if (T >= l[1]) cur = i;
+  });
+  let pos = 0;
+  for (let i = 1; i < codeLines.length; i++)
+    pos += sm(codeLines[i][1] - 0.03, codeLines[i][1] + 0.16, T);
+  codeLines.forEach((l, i) => {
+    const d = i - pos;
+    if (d < -6.6 || d > 1 || T < l[1]) return;
+    const ch = [...l[0]],
+      n = Math.ceil(ch.length * cl((T - l[1]) / (l[2] - l[1]))),
+      y = y0 + d * LN,
+      al = a * cl((d + 6.6) / 3);
+    X.shadowBlur = SC * 0;
+    X.globalAlpha = al * 0.45;
+    X.fillStyle = "#a98a98";
+    X.textAlign = "right";
+    X.fillText(i + 1, X0 - 70, y);
+    X.textAlign = "left";
+    let c = 0,
+      x = X0;
+    const vis = ch.slice(0, n).join("");
+    for (const m of l[0].matchAll(KT)) {
+      if (c >= vis.length) break;
+      const t = m[0].slice(0, vis.length - c),
+        col = m[1]
+          ? "#8d7280"
+          : m[2]
+            ? "#ffb09a"
+            : m[3]
+              ? "#ff6fa8"
+              : m[4]
+                ? "#ffd9e6"
+                : m[5]
+                  ? "#ffcf8a"
+                  : m[6]
+                    ? "#fff2f5"
+                    : m[7]
+                      ? "#ffcf8a"
+                      : "#bd9fae";
+      X.globalAlpha = al;
+      X.fillStyle = col;
+      X.shadowColor = col;
+      X.shadowBlur = SC * 10;
+      X.fillText(t, x, y);
+      x += X.measureText(t).width;
+      c += m[0].length;
+    }
+    if (i == cur && (T < l[2] || Math.sin(T * 9) > -0.2)) {
+      X.shadowBlur = SC * 0;
+      X.globalAlpha = a;
+      X.fillStyle = "#ff8dbb";
+      X.fillRect(x + 8, y - 36, 30, 68);
+    }
+  });
+  X.restore();
+};
+var eas = (x) => {
+  x = cl(x);
+  return x * x * x * (x * (6 * x - 15) + 10);
+};
+var GLI = [...Array(64)].map((_, i) => ({
+  i: (i * 0.61803) % 1,
+  p: i * 2.4,
+  s: 0.8 + ((i * 7) % 10) / 11,
+  v: 1.6 + ((i * 3) % 7) / 5,
+}));
+REEL.serd = {
+  dur: 17.4,
+  prep: ["serd"],
+  f(T) {
+    reset();
+    G.set([0, 0, 0, 1], 84);
+    const M0 = 4.25,
+      m = cl((T - M0) / 3.25),
+      k = m * m * (3 - 2 * m),
+      hit =
+        T > D0
+          ? Math.exp(-(T - D0) * 1.7) * sm(D0 - 0.03, D0 + 0.1, T)
+          : 0,
+      bt = [3.45, 3.95].reduce(
+        (s2, b) =>
+          s2 +
+          (T > b - 0.05
+            ? Math.exp(-(T - b) * 7) * sm(b - 0.05, b + 0.04, T)
+            : 0),
+        0,
+      ),
+      tl = cl((T - D0 + 0.02) / 4),
+      bl = mix(0.32, 1, 0.65 * tl + 0.35 * tl * tl * (3 - 2 * tl)),
+      br = 0.012 * Math.sin(T * 1.6);
+    const turn = eas((T - 1.2) / 5.6) * 6.2832,
+      ya =
+        -0.1 +
+        turn +
+        mix(
+          0,
+          0.1 + 0.18 * Math.sin((T - D0) * 0.42),
+          sm(D0 - 0.6, D0 + 2, T),
+        ),
+      fin = sm(D0, D0 + 4, T);
+    const s = {
+      a: "heart",
+      b: "rosa",
+      t: m,
+      wild: 0,
+      gather: [-1.5, 3.6],
+      zoom:
+        mix(mix(1.16, 1.06, sm(0, 4, T)), mix(1.14, 1.1, fin), k) -
+        0.035 * bt -
+        0.03 * hit,
+      pitch: mix(0.05, mix(0.18, 0.4, fin), k),
+      yaw: ya,
+      cy: mix(0.235, mix(0.3, 0.27, fin), k),
+      fog: mix(0.42, 0.27, k),
+      flash: bt * 0.3 + hit * 0.75 + 0.03 * Math.sin(T * 2.2),
+      B0: [0, 0, 0, bl],
+      B1: [0, 0.86, 0.51, 0],
+    };
+    shot(T, s, {
+      core: [1, 0.12, 0.45],
+      glow: mix(0.46, 0.62, k) + bt * 0.2 + hit * 0.35,
+      au: mix(0.35, 0.45, k) + hit * 0.7,
+      col: "255,60,130",
+    });
+    X.globalCompositeOperation = "screen";
+    for (const g of GLI) {
+      const j = Math.floor(g.i * HN.a.length),
+        A = HN.a[j].p,
+        p = proj(A, s),
+        a =
+          Math.pow(Math.max(0, Math.sin(T * g.v + g.p)), 6) *
+          sm(1.2, 2.6, T) *
+          (1 - sm(0.15, 0.6, k));
+      spark(p[0], p[1], 46 * g.s, a * 0.95, "#ffeaf3");
+    }
+    X.globalCompositeOperation = "source-over";
+    sky(
+      T,
+      sm(0, 1.2, T) * 0.75,
+      WW / 2,
+      HH * 0.38,
+      WW * 0.38,
+      HH * 0.17,
+    );
+    {
+      const g = X.createLinearGradient(0, HH * 0.6, 0, HH * 0.7),
+        d = 0.86 * (1 - sm(11.2, 12.2, T)) * sm(0, 0.4, T + 0.4);
+      g.addColorStop(0, "rgba(0,0,0,0)");
+      g.addColorStop(1, `rgba(0,0,0,${d})`);
+      X.fillStyle = g;
+      X.fillRect(0, HH * 0.6, WW, HH * 0.4);
+    }
+    {
+      const g = X.createLinearGradient(0, HH * 0.05, 0, HH * 0.17),
+        d = 0.8 * (1 - sm(4.2, 5, T));
+      g.addColorStop(0, `rgba(0,0,0,${d})`);
+      g.addColorStop(0.6, `rgba(0,0,0,${d})`);
+      g.addColorStop(1, "rgba(0,0,0,0)");
+      X.fillStyle = g;
+      X.fillRect(0, 0, WW, HH * 0.17);
+    }
+    kodS(T, 1 - sm(11.2, 12, T), HH * 0.808);
+    text(LINE_1, HH * 0.085, 1 - sm(4.6, 5.3, T), {
+      f: "300 86px Mono",
+      sp: 4,
+      sh: 60,
+    });
+    text(
+      LINE_2,
+      HH * 0.114,
+      sm(0.5, 1, T) * (1 - sm(4.6, 5.3, T)),
+      { f: "300 86px Mono", sp: 4, sh: 60 },
+    );
+    type(LINE_3, HH * 0.792, (T - 12.3) * 1.15, {
+      f: "300 92px Mono",
+      sp: 5,
+      heart: 1,
+    });
+    text("slovami.uz", HH * 0.828, 0.62 * sm(14.4, 15.1, T), {
+      f: "300 50px Mono",
+      sp: 5,
+    });
+  },
+};
+var SOFT = "filter" in CanvasRenderingContext2D.prototype;
+var g4 = document.createElement("canvas");
+g4.width = 68;
+g4.height = 120;
+var G4 = g4.getContext("2d");
+var blurry = () => {
+  G4.imageSmoothingQuality = "high";
+  G4.drawImage(gs, 0, 0, 68, 120);
+  GY.imageSmoothingQuality = "high";
+  GY.drawImage(g4, 0, 0, 270, 480);
+  GY.globalCompositeOperation = "lighter";
+  GY.globalAlpha = 0.55;
+  for (const [x, y] of [
+    [-5, 0],
+    [5, 0],
+    [0, -5],
+    [0, 5],
+  ]) {
+    GY.globalAlpha = 0.16;
+    GY.drawImage(g4, x, y, 270, 480);
+  }
+  GY.globalAlpha = 1;
+  GY.globalCompositeOperation = "source-over";
+};
+X.scale(SC, SC);
+document.body.append(out);
+await Promise.all(
+  ["300 60px Mono", "92px Mazzard"].map((f) =>
+    document.fonts.load(f, "люблю love ♥▏"),
+  ),
+);
+atlas(LOVE);
+{
+  const f = document.createElement("canvas");
+  f.width = f.height = 4;
+  tex(f, 1);
+}
+glinit();
+heartToFlower();
+var T0 = performance.now();
+var play = () => {
+  REEL.serd.f(((performance.now() - T0) / 1e3) % REEL.serd.dur);
+  if (!window.HOLD) requestAnimationFrame(play);
+};
+window.at = (T) => REEL.serd.f(T);
+play();
+</script>
+<style>
+@font-face{font-family:Mazzard;src:url(data:font/woff2;base64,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)}
+@font-face{font-family:Mono;src:url(data:font/woff2;base64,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);unicode-range:U+0301,U+0400-045F,U+0490-0491}
+@font-face{font-family:Mono;src:url(data:font/woff2;base64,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);unicode-range:U+0000-00FF,U+2000-206F}
+</style>
+</html>
